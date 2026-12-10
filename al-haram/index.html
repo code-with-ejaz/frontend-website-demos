@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Al Haram Online Quran Academy — one-to-one online Quran classes for kids and adults worldwide. Noorani Qaida, Nazra, Hifz, Tajweed and Islamic Studies with male and female tutors. Book a 3-day free trial." />
+<link rel="icon" href="data:," />
+<title>Al Haram Online Quran Academy — Learn the Qur'an Online, One-to-One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --emerald-950:#06231a;
+  --emerald-900:#083326;
+  --emerald-800:#0b4530;
+  --emerald-700:#0f5a3f;
+  --emerald-600:#15704e;
+  --emerald-100:#dcefe4;
+  --emerald-50:#eef7f1;
+  --gold:#c9a24b;
+  --gold-light:#e8cf8a;
+  --gold-dark:#9a7a2e;
+  --cream:#faf6ec;
+  --cream-2:#f3ecd9;
+  --ink:#1c2a23;
+  --muted:#5a6d62;
+  --line:rgba(11,69,48,.14);
+  --wa:#1faa55;
+  --wa-dark:#128c44;
+  --radius:20px;
+  --shadow:0 20px 50px -18px rgba(6,35,26,.28);
+  --shadow-sm:0 10px 30px -12px rgba(6,35,26,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+body{
+  margin:0;
+  font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+h1,h2,h3,.serif{font-family:"Marcellus",serif;font-weight:400;line-height:1.15;color:var(--emerald-950)}
+.amiri{font-family:"Amiri",serif}
+a{color:var(--emerald-700)}
+img,svg{display:block}
+button,[role="button"],select,summary,input{ min-height:2.75rem }
+::selection{background:var(--gold-light);color:var(--emerald-950)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 2rem)}}
+
+/* ---------- Demo badge + top strip ---------- */
+.demo-strip{
+  background:var(--emerald-950);color:#e9e2c8;text-align:center;
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.5rem 1rem;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
+}
+.demo-strip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.2);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.demo-strip strong{color:var(--gold-light);font-weight:600}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(250,246,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s ease;
+}
+header.site.scrolled{box-shadow:0 10px 30px -18px rgba(6,35,26,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;min-height:44px}
+.brand-mark{
+  width:46px;height:46px;flex:none;border-radius:14px;
+  background:linear-gradient(145deg,var(--emerald-800),var(--emerald-950));
+  display:grid;place-items:center;color:var(--gold-light);
+  border:1px solid rgba(201,162,75,.5);
+  box-shadow:var(--shadow-sm);
+}
+.brand-name{line-height:1.15}
+.brand-name b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:1.08rem;color:var(--emerald-950);letter-spacing:.01em}
+.brand-name span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:.25rem}
+.nav-links a{
+  text-decoration:none;color:var(--emerald-900);font-weight:500;font-size:.95rem;
+  padding:.6rem .8rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+}
+.nav-links a:hover{background:var(--emerald-50);color:var(--emerald-700)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  text-decoration:none;font-weight:600;border-radius:999px;border:1px solid transparent;
+  padding:.8rem 1.5rem;min-height:50px;font-size:1rem;cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  text-align:center;
+}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(145deg,var(--gold-light),var(--gold));color:#2e2205;box-shadow:0 14px 30px -12px rgba(154,122,46,.65)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 20px 36px -12px rgba(154,122,46,.7)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -12px rgba(18,140,68,.6)}
+.btn-wa:hover{background:var(--wa-dark);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-emerald{background:var(--emerald-800);color:#fff}
+.btn-emerald:hover{background:var(--emerald-700);transform:translateY(-2px)}
+.btn-sm{padding:.6rem 1.15rem;min-height:44px;font-size:.92rem}
+@media(max-width:860px){.nav-links a:not(.btn){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f5efdb;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(201,162,75,.28), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(21,112,78,.55), transparent 60%),
+    linear-gradient(160deg,var(--emerald-900) 0%, var(--emerald-950) 58%, #041a12 100%);
+}
+.hero-pattern{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.hero-pattern svg{width:100%;height:100%}
+.hero-shimmer{
+  position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg at 70% 20%, transparent 0deg, rgba(232,207,138,.10) 40deg, transparent 90deg);
+  animation:shimmer 14s linear infinite;pointer-events:none;
+}
+@keyframes shimmer{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;padding:4.2rem 0 4.6rem;text-align:center}
+.bismillah{
+  font-family:"Amiri",serif;font-size:clamp(1.5rem,4.5vw,2.3rem);color:var(--gold-light);
+  margin:0 0 1.1rem;line-height:2;text-shadow:0 2px 24px rgba(201,162,75,.35);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  border:1px solid rgba(201,162,75,.55);color:var(--gold-light);
+  padding:.45rem 1rem;border-radius:999px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  background:rgba(6,35,26,.35);
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:"✦";font-size:.65rem;color:var(--gold)}
+.hero h1{
+  color:#fff;font-size:clamp(2.35rem,6.2vw,4.1rem);margin:1.3rem auto 1rem;max-width:16ch;letter-spacing:.01em;
+}
+.hero h1 em{font-family:"Amiri",serif;font-style:normal;color:var(--gold-light)}
+.hero p.lede{max-width:62ch;margin:0 auto 2rem;font-size:clamp(1.02rem,2.4vw,1.22rem);color:#ddd6ba;font-weight:300}
+.hero p.lede strong{color:#fff;font-weight:600}
+.hero-ctas{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem}
+.hero-note{font-size:.9rem;color:#bdb691;margin:-.9rem 0 2rem}
+.chips{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;max-width:820px;margin:0 auto}
+.chip{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  color:#f1ead0;padding:.55rem .95rem;border-radius:999px;font-size:.88rem;font-weight:500;min-height:40px;
+}
+.chip svg{color:var(--gold-light);flex:none}
+.hero-arch{
+  margin:3rem auto 0;max-width:880px;
+  border:1px solid rgba(201,162,75,.4);border-bottom:none;
+  border-radius:220px 220px 0 0;padding:1.6rem 1.2rem 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));
+}
+.hero-arch-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-bottom:1.4rem}
+.arch-stat{text-align:center}
+.arch-stat b{display:block;font-family:"Marcellus",serif;font-size:1.25rem;color:#fff;font-weight:400}
+.arch-stat span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#c9c09a}
+@media(max-width:640px){.hero-arch-inner{grid-template-columns:repeat(2,1fr)}.hero-inner{padding:3rem 0 3.4rem}}
+
+/* ---------- Sections ---------- */
+section{padding:4.5rem 0}
+@media(max-width:640px){section{padding:3.2rem 0}}
+.sec-head{max-width:720px;margin:0 auto 2.6rem;text-align:center}
+.sec-head.left{margin-inline:0;text-align:left}
+.kicker{
+  display:inline-flex;align-items:center;gap:.55rem;color:var(--gold-dark);
+  font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-head h2{font-size:clamp(1.8rem,4.4vw,2.6rem);margin:0 0 .7rem}
+.sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.on-dark .sec-head h2{color:#fff}
+.on-dark .sec-head p{color:#cfc9a8}
+
+/* Reveal — content is visible by default; the animation only plays as an enhancement when a section scrolls into view */
+.reveal.in{animation:rise .7s ease both}
+.reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}.reveal.d3.in{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- Courses ---------- */
+.courses-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.15rem}
+.course{
+  grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.7rem 1.5rem 1.5rem;position:relative;overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease;
+  display:flex;flex-direction:column;
+}
+.course:nth-child(4){grid-column:2 / span 2}
+.course:nth-child(5){grid-column:4 / span 2}
+.course::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--emerald-700),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+}
+.course:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.course:hover::before{transform:scaleX(1)}
+.course-icon{
+  width:56px;height:56px;border-radius:16px;margin-bottom:1.05rem;
+  background:linear-gradient(145deg,var(--emerald-800),var(--emerald-950));
+  display:grid;place-items:center;color:var(--gold-light);
+  border:1px solid rgba(201,162,75,.45);
+}
+.course .arabic{position:absolute;top:1.1rem;right:1.3rem;font-family:"Amiri",serif;font-size:1.5rem;color:rgba(11,69,48,.14);line-height:1}
+.course h3{font-size:1.32rem;margin:0 0 .3rem}
+.course .for{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 .7rem}
+.course p{color:var(--muted);font-size:.97rem;margin:0 0 1rem}
+.course ul{list-style:none;margin:0 0 1.3rem;padding:0;display:grid;gap:.45rem}
+.course li{display:flex;gap:.55rem;font-size:.93rem;color:var(--ink);align-items:flex-start}
+.course li svg{flex:none;margin-top:.28rem;color:var(--emerald-600)}
+.course .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:980px){
+  .course,.course:nth-child(4),.course:nth-child(5){grid-column:span 3}
+  .course:nth-child(5){grid-column:2 / span 4}
+}
+@media(max-width:620px){
+  .course,.course:nth-child(4),.course:nth-child(5){grid-column:span 6}
+}
+
+/* ---------- How it works ---------- */
+.how{background:linear-gradient(180deg,var(--emerald-50),var(--cream))}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.6rem 1.7rem;
+  position:relative;overflow:hidden;
+}
+.step-num{
+  font-family:"Amiri",serif;font-size:4.2rem;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px rgba(201,162,75,.75);
+  margin-bottom:.8rem;
+}
+.step h3{font-size:1.28rem;margin:0 0 .5rem}
+.step p{color:var(--muted);margin:0;font-size:.97rem}
+.step::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;border:22px solid rgba(11,69,48,.05)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* ---------- Why ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.why-card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.5rem;background:#fff;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.why-ic{width:48px;height:48px;border-radius:13px;background:var(--emerald-50);border:1px solid var(--line);display:grid;place-items:center;color:var(--emerald-700);margin-bottom:1rem}
+.why-card h3{font-size:1.15rem;margin:0 0 .4rem;font-family:"Outfit",sans-serif;font-weight:600;color:var(--emerald-950)}
+.why-card p{margin:0;color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr}}
+
+/* ---------- Time zones ---------- */
+.tz{background:linear-gradient(165deg,var(--emerald-900),var(--emerald-950) 70%);color:#eee8cf;position:relative;overflow:hidden}
+.tz .pattern-bg{position:absolute;inset:0;opacity:.1;pointer-events:none}
+.tz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem;position:relative}
+.tz-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.35);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;text-align:center;backdrop-filter:blur(4px);
+}
+.tz-card .flag{font-family:"Marcellus",serif;font-size:1.05rem;color:#fff;letter-spacing:.04em}
+.tz-card .clock{font-family:"Marcellus",serif;font-size:2rem;color:var(--gold-light);margin:.45rem 0 .1rem;font-variant-numeric:tabular-nums}
+.tz-card .zone{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#bdb691}
+.tz-card p{font-size:.88rem;color:#d8d2b2;margin:.7rem 0 0}
+@media(max-width:900px){.tz-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.tz-grid{grid-template-columns:1fr}}
+.tz-note{text-align:center;position:relative;margin:1.8rem auto 0;max-width:640px;color:#cfc9a8;font-size:.98rem}
+
+/* ---------- Booking ---------- */
+.book-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.4rem;align-items:start}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.book-copy h2{font-size:clamp(1.8rem,4.4vw,2.5rem);margin:0 0 .8rem}
+.book-copy p{color:var(--muted)}
+.trial-points{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:.8rem}
+.trial-points li{display:flex;gap:.7rem;align-items:flex-start;font-weight:500}
+.trial-points svg{flex:none;margin-top:.2rem;color:var(--gold-dark)}
+.contact-mini{display:grid;gap:.6rem;margin-top:1.6rem}
+.contact-mini a{
+  display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--emerald-900);font-weight:600;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem 1.1rem;min-height:52px;
+  transition:border-color .25s ease, transform .25s ease;word-break:break-all;
+}
+.contact-mini a:hover{border-color:var(--gold);transform:translateX(4px)}
+.contact-mini svg{color:var(--emerald-700);flex:none}
+form.book{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:2rem;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+form.book::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--emerald-700),var(--gold),var(--emerald-700))}
+form.book h3{margin:.2rem 0 .3rem;font-size:1.4rem}
+form.book .sub{color:var(--muted);font-size:.95rem;margin:0 0 1.4rem}
+.field{margin-bottom:1.05rem}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem;color:var(--emerald-950)}
+.field label span{color:var(--gold-dark)}
+.field input,.field select{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);
+  padding:.8rem 1rem;font:inherit;font-size:1rem;color:var(--ink);min-height:52px;
+  transition:border-color .25s ease, box-shadow .25s ease;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 4px rgba(21,112,78,.14);background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:520px){.frow{grid-template-columns:1fr}}
+form.book .btn{width:100%;margin-top:.4rem}
+.form-note{font-size:.85rem;color:var(--muted);text-align:center;margin:.9rem 0 0}
+.form-ok{
+  display:none;background:var(--emerald-50);border:1px solid var(--emerald-100);color:var(--emerald-800);
+  border-radius:12px;padding:.9rem 1.1rem;font-size:.95rem;margin-top:1rem;text-align:center;font-weight:500;
+}
+.form-ok.show{display:block}
+
+/* ---------- FAQ ---------- */
+.faq{background:linear-gradient(180deg,var(--cream),var(--emerald-50))}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:.8rem}
+details.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.faq-item summary{
+  cursor:pointer;list-style:none;padding:1.15rem 1.3rem;min-height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  font-weight:600;color:var(--emerald-950);font-size:1.02rem;
+}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary .chev{flex:none;width:32px;height:32px;border-radius:50%;background:var(--emerald-50);display:grid;place-items:center;color:var(--emerald-700);transition:transform .3s ease}
+details.faq-item[open ] summary .chev{transform:rotate(180deg)}
+details.faq-item .a{padding:0 1.3rem 1.25rem;color:var(--muted);font-size:.97rem}
+details.faq-item .a p{margin:0}
+
+/* ---------- CTA banner ---------- */
+.banner{
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(201,162,75,.3), transparent 60%),
+    linear-gradient(150deg,var(--emerald-800),var(--emerald-950));
+  border-radius:28px;padding:3rem 2rem;text-align:center;color:#f3edd6;position:relative;overflow:hidden;
+}
+.banner h2{color:#fff;font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 auto .7rem;max-width:22ch}
+.banner p{color:#ddd6ba;max-width:56ch;margin:0 auto 1.8rem}
+.banner .hero-ctas{margin-bottom:0}
+
+/* ---------- Footer ---------- */
+footer{background:var(--emerald-950);color:#cfc9a8;padding:3.4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.2rem;margin-bottom:2.4rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-family:"Marcellus",serif;color:#fff;font-weight:400;font-size:1.1rem;margin:0 0 .9rem}
+footer a{color:#e6dfc0;text-decoration:none}
+footer a:hover{color:var(--gold-light)}
+.foot-links{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.foot-links a{display:inline-flex;min-height:36px;align-items:center}
+footer p{font-size:.94rem;margin:0}
+.foot-brand p{max-width:38ch;margin-top:.8rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#a49d78}
+.demo-tag{border:1px solid rgba(201,162,75,.5);color:var(--gold-light);border-radius:999px;padding:.3rem .8rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- Sticky WhatsApp ---------- */
+.wa-float{
+  position:fixed;right:1.1rem;bottom:calc(1.1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:80;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;
+  display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 16px 34px -10px rgba(18,140,68,.65);
+  transition:transform .25s ease;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(31,170,85,.45);animation:pulse 2.2s infinite}
+.wa-label{
+  position:fixed;right:5.4rem;bottom:calc(1.85rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:80;background:var(--emerald-950);color:#fff;font-size:.85rem;font-weight:600;
+  padding:.5rem .9rem;border-radius:999px;box-shadow:var(--shadow-sm);pointer-events:none;
+}
+@media(max-width:560px){.wa-label{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-strip"><span class="dot" aria-hidden="true"></span> Demo Preview <span aria-hidden="true">·</span> <strong>Al Haram Online Quran Academy</strong> <span aria-hidden="true">·</span> Full website available on request</div>
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Al Haram Online Quran Academy — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 1.8 4.5 2.6 7 2.6V19c-2.5 0-5-.8-7-2.6C10 18.2 7.5 19 5 19V5.6C7.5 5.6 10 4.8 12 3Z"/><path d="M12 3v15.4"/></svg>
+      </span>
+      <span class="brand-name"><b>Al Haram</b><span>Online Quran Academy</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#courses">Courses</a>
+      <a href="#how">How It Works</a>
+      <a href="#why">Why Al Haram</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold btn-sm" href="#book">Book Free Trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding:0">
+  <div class="hero-pattern" aria-hidden="true">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 700">
+      <defs>
+        <pattern id="geo" width="96" height="96" patternUnits="userSpaceOnUse">
+          <path d="M48 6 90 48 48 90 6 48Z" fill="none" stroke="#e8cf8a" stroke-width="1.4"/>
+          <path d="M48 24 72 48 48 72 24 48Z" fill="none" stroke="#e8cf8a" stroke-width="1"/>
+          <circle cx="48" cy="48" r="3.5" fill="#e8cf8a"/>
+          <circle cx="0" cy="0" r="2" fill="#e8cf8a"/><circle cx="96" cy="0" r="2" fill="#e8cf8a"/>
+          <circle cx="0" cy="96" r="2" fill="#e8cf8a"/><circle cx="96" cy="96" r="2" fill="#e8cf8a"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="700" fill="url(#geo)"/>
+    </svg>
+  </div>
+  <div class="hero-shimmer" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <span class="hero-eyebrow">Assalamu Alaikum · Welcome</span>
+    <h1>Learn the <em>Qur'an</em> online, one-to-one, from your own home</h1>
+    <p class="lede">Al Haram Online Quran Academy connects you and your children with a dedicated tutor for <strong>live, one-to-one classes</strong> — wherever you live in the world, at a time that suits your family.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#book">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Book Your 3-Day Free Trial
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/923449514523?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20class%20at%20Al%20Haram%20Online%20Quran%20Academy." target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <p class="hero-note">No payment needed for the trial — try three days of classes first, then decide.</p>
+    <div class="chips" role="list" aria-label="Key features">
+      <span class="chip" role="listitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>One-to-One Classes</span>
+      <span class="chip" role="listitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Male &amp; Female Tutors</span>
+      <span class="chip" role="listitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>3-Day Free Trial</span>
+      <span class="chip" role="listitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>For Kids &amp; Adults</span>
+      <span class="chip" role="listitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>Pakistan · UK · USA · Canada · Worldwide</span>
+    </div>
+    <div class="hero-arch" aria-hidden="true">
+      <div class="hero-arch-inner">
+        <div class="arch-stat"><b>1-to-1</b><span>Every class</span></div>
+        <div class="arch-stat"><b>3 Days</b><span>Free trial</span></div>
+        <div class="arch-stat"><b>5 Courses</b><span>Qaida to Hifz</span></div>
+        <div class="arch-stat"><b>Your Time Zone</b><span>Flexible timings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Our Courses</span>
+      <h2>A course for every stage of the journey</h2>
+      <p>From a child's very first letter of the Arabic alphabet to complete memorisation of the Qur'an — each course is taught one-to-one, at the student's own pace.</p>
+    </div>
+    <div class="courses-grid">
+
+      <article class="course reveal">
+        <span class="arabic" lang="ar" aria-hidden="true">قاعدة</span>
+        <div class="course-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9a2 2 0 0 1 2-2h13v13H6a2 2 0 0 1-2-2Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <h3>Noorani Qaida</h3>
+        <p class="for">For beginners &amp; young children</p>
+        <p>The perfect first step. Students learn the Arabic alphabet and correct pronunciation from the very beginning, building the foundation for reading the Qur'an.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Arabic letters &amp; sounds</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Correct pronunciation (Makharij)</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Joining letters into words</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="#book" data-course="Noorani Qaida">Start Free Trial</a>
+      </article>
+
+      <article class="course reveal d1">
+        <span class="arabic" lang="ar" aria-hidden="true">ناظرہ</span>
+        <div class="course-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5c-2-1.6-4.4-2.3-7-2.3v16c2.6 0 5 .7 7 2.3 2-1.6 4.4-2.3 7-2.3v-16c-2.6 0-5 .7-7 2.3Z"/><path d="M12 5v16"/></svg></div>
+        <h3>Nazra — Quran Reading</h3>
+        <p class="for">For kids &amp; adults who can read basics</p>
+        <p>Read the entire Qur'an by looking at the Arabic text, with your tutor listening, correcting and guiding you verse by verse until reading becomes fluent and confident.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Fluent reading of the full Qur'an</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Correction in every class</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Confidence to read independently</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="#book" data-course="Nazra (Quran Reading)">Start Free Trial</a>
+      </article>
+
+      <article class="course reveal d2">
+        <span class="arabic" lang="ar" aria-hidden="true">حفظ</span>
+        <div class="course-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.9 1.2 5.5 3 1.6-1.8 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9Z"/></svg></div>
+        <h3>Hifz — Memorisation</h3>
+        <p class="for">For dedicated students of all ages</p>
+        <p>A structured memorisation programme with daily targets, regular revision and a tutor who listens to every new lesson — so what is memorised, stays memorised.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Daily memorisation targets</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Built-in revision (Manzil &amp; Sabqi)</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Progress parents can follow</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="#book" data-course="Hifz (Memorisation)">Start Free Trial</a>
+      </article>
+
+      <article class="course reveal">
+        <span class="arabic" lang="ar" aria-hidden="true">تجويد</span>
+        <div class="course-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></div>
+        <h3>Tajweed</h3>
+        <p class="for">For readers who want beautiful recitation</p>
+        <p>Learn the rules of Tajweed and refine your recitation, so every letter is pronounced from its correct place and the Qur'an is recited the way it was revealed.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Rules of Noon &amp; Meem Sakinah</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Madd, Waqf and articulation points</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Applied practice in recitation</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="#book" data-course="Tajweed">Start Free Trial</a>
+      </article>
+
+      <article class="course reveal d1">
+        <span class="arabic" lang="ar" aria-hidden="true">اسلام</span>
+        <div class="course-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 1 0 6 6"/><path d="M18.5 2.5a8.5 8.5 0 1 0 3 13.9A10 10 0 0 1 18.5 2.5Z" transform="scale(.92) translate(1 1)"/><path d="M17 4l.7 1.8L19.5 6.5l-1.8.7L17 9l-.7-1.8L14.5 6.5l1.8-.7Z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Islamic Studies</h3>
+        <p class="for">For children &amp; new learners</p>
+        <p>The essentials of the Deen taught with love: daily duas, Salah, Wudu, the Seerah of the Prophet ﷺ and the manners and values of a Muslim's daily life.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Daily duas &amp; Kalimas</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>How to pray — Salah &amp; Wudu</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Seerah &amp; Islamic manners</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="#book" data-course="Islamic Studies">Start Free Trial</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">How It Works</span>
+      <h2>Start learning in three simple steps</h2>
+      <p>No registration forms to post, no payment up front. Your first class can be arranged with a single message.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num" aria-hidden="true">١</div>
+        <h3>Book your free trial</h3>
+        <p>Fill in the short form below or message us on WhatsApp. Tell us the course, your country and a time that suits you.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-num" aria-hidden="true">٢</div>
+        <h3>Meet your tutor</h3>
+        <p>We match you with a male or female tutor and arrange your trial classes at your chosen time — in your own time zone.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num" aria-hidden="true">٣</div>
+        <h3>Start learning</h3>
+        <p>Enjoy three days of free one-to-one classes. If you are happy — and only then — continue with regular classes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Why Al Haram</span>
+      <h2>Built around your family</h2>
+      <p>Everything about Al Haram is designed to make Quran learning easy to start and easy to continue — for parents, children and adult learners alike.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.2.8 2 2.1 2.4 4"/></svg></div>
+        <h3>Truly one-to-one</h3>
+        <p>Every class is just your child — or you — and the tutor. Full attention, faster progress, and lessons shaped to one student's pace.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.7-3 3-4.8 6-4.8s5.3 1.8 6 4.8"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.4c2.2.3 3.8 1.7 4.4 4"/></svg></div>
+        <h3>Male &amp; female tutors</h3>
+        <p>Families can choose a male or female tutor — a comfortable choice for daughters, sisters and mothers learning from home.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+        <h3>3-day free trial</h3>
+        <p>Try real classes for three days before you commit to anything. Meet the tutor, see the teaching, then decide with confidence.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Your time zone, your schedule</h3>
+        <p>Classes are arranged around your family's routine — morning or evening, in Pakistan, the UK, the USA, Canada or anywhere else.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.9 1.2 5.5 3 1.6-1.8 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9Z"/></svg></div>
+        <h3>For kids &amp; adults</h3>
+        <p>Gentle, patient teaching for young children — and respectful, flexible classes for adults returning to the Qur'an at any age.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 20h4M12 16v4M10.5 9.2 12 10.7l1.5-1.5"/></svg></div>
+        <h3>Learn from home</h3>
+        <p>All classes are online, one-to-one and live. All you need is a phone, tablet or laptop and an internet connection — no travel, no waiting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIME ZONES ================= -->
+<section class="tz on-dark" id="timezones">
+  <div class="pattern-bg" aria-hidden="true">
+    <svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 500">
+      <defs><pattern id="geo2" width="96" height="96" patternUnits="userSpaceOnUse">
+        <path d="M48 6 90 48 48 90 6 48Z" fill="none" stroke="#e8cf8a" stroke-width="1.4"/>
+        <circle cx="48" cy="48" r="3.5" fill="#e8cf8a"/>
+      </pattern></defs>
+      <rect width="1200" height="500" fill="url(#geo2)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" style="color:var(--gold-light)">Learn In Your Time Zone</span>
+      <h2>One academy, every time zone</h2>
+      <p>Based in Islamabad, teaching students around the world. Your class time is agreed in <strong style="color:#fff">your</strong> local time — never converted, never confusing.</p>
+    </div>
+    <div class="tz-grid">
+      <div class="tz-card reveal">
+        <div class="flag">Pakistan</div>
+        <div class="clock" data-tz="Asia/Karachi">--:--</div>
+        <div class="zone">Islamabad · PKT</div>
+        <p>Home of the academy — classes throughout the day.</p>
+      </div>
+      <div class="tz-card reveal d1">
+        <div class="flag">United Kingdom</div>
+        <div class="clock" data-tz="Europe/London">--:--</div>
+        <div class="zone">London · GMT / BST</div>
+        <p>After-school and evening slots for UK families.</p>
+      </div>
+      <div class="tz-card reveal d2">
+        <div class="flag">United States</div>
+        <div class="clock" data-tz="America/New_York">--:--</div>
+        <div class="zone">New York · Eastern</div>
+        <p>Timings arranged state by state, coast to coast.</p>
+      </div>
+      <div class="tz-card reveal d3">
+        <div class="flag">Canada</div>
+        <div class="clock" data-tz="America/Toronto">--:--</div>
+        <div class="zone">Toronto · Eastern</div>
+        <p>Flexible scheduling for Canadian students.</p>
+      </div>
+    </div>
+    <p class="tz-note reveal">Somewhere else in the world? Message us on WhatsApp — classes are arranged for students worldwide, and we will find a time that fits your day.</p>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="book">
+  <div class="wrap book-grid">
+    <div class="book-copy reveal">
+      <span class="kicker">Free Trial Classes</span>
+      <h2>Book your 3-day free trial</h2>
+      <p>Tell us a little about the student and the course you are interested in. Pressing the button opens WhatsApp with your details ready to send — just tap send in WhatsApp and we will arrange your trial classes.</p>
+      <ul class="trial-points">
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Three days of real, one-to-one trial classes</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Male or female tutor — your choice</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>At a time that suits your time zone</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Fees are shared after your free trial — ask us anything on WhatsApp</li>
+      </ul>
+      <div class="contact-mini">
+        <a href="https://wa.me/923449514523" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          WhatsApp: +92 344 9514523
+        </a>
+        <a href="mailto:hafiznaseer336@gmail.com">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          hafiznaseer336@gmail.com
+        </a>
+        <a href="https://www.facebook.com/AlHaram.Qurann.Academy" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l-.5 3.5H14V22h-3.8v-9.5H7.5V9h2.7V6.8C10.2 4 11.9 2.5 14.6 2.5c1.3 0 2.4.1 2.7.1v3h-1.9c-1.2 0-1.4.6-1.4 1.4V9Z"/></svg>
+          facebook.com/AlHaram.Qurann.Academy
+        </a>
+      </div>
+    </div>
+
+    <form class="book reveal d1" id="trialForm" novalidate>
+      <h3>Free trial request</h3>
+      <p class="sub">Takes less than a minute. Nothing is saved on this page — your details open directly in WhatsApp.</p>
+      <div class="field">
+        <label for="fName">Parent / student name <span aria-hidden="true">*</span></label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Fatima Ahmed" required />
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fCountry">Country &amp; time zone <span aria-hidden="true">*</span></label>
+          <select id="fCountry" name="country" required>
+            <option value="">Select your country…</option>
+            <option>Pakistan</option>
+            <option>United Kingdom</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>United Arab Emirates</option>
+            <option>Saudi Arabia</option>
+            <option>Australia</option>
+            <option>Other (worldwide)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fCourse">Course <span aria-hidden="true">*</span></label>
+          <select id="fCourse" name="course" required>
+            <option value="">Select a course…</option>
+            <option>Noorani Qaida</option>
+            <option>Nazra (Quran Reading)</option>
+            <option>Hifz (Memorisation)</option>
+            <option>Tajweed</option>
+            <option>Islamic Studies</option>
+            <option>Not sure — please advise</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fFor">Classes are for</label>
+          <select id="fFor" name="student">
+            <option>My child</option>
+            <option>Myself (adult)</option>
+            <option>Both</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fTime">Preferred time</label>
+          <select id="fTime" name="time">
+            <option>Morning (my local time)</option>
+            <option>Afternoon (my local time)</option>
+            <option>Evening (my local time)</option>
+            <option>Flexible — suggest a time</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fTutor">Tutor preference</label>
+        <select id="fTutor" name="tutor">
+          <option>No preference</option>
+          <option>Female tutor</option>
+          <option>Male tutor</option>
+        </select>
+      </div>
+      <button class="btn btn-wa" type="submit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        Send via WhatsApp &amp; Book My Trial
+      </button>
+      <p class="form-note">Prefer to write directly? WhatsApp us any time on <strong>+92 344 9514523</strong>.</p>
+      <div class="form-ok" id="formOk" role="status">WhatsApp should now be open with your message ready — just press send there. Jazakum Allahu Khairan!</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions</span>
+      <h2>Frequently asked questions</h2>
+      <p>Everything parents usually ask before the free trial. Anything else — just ask on WhatsApp.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>How does the 3-day free trial work?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Message us on WhatsApp or use the form above. We arrange three days of real one-to-one trial classes with a tutor, at times that suit you. There is no payment for the trial — you only continue if you are happy.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Are the classes really one-to-one?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Yes. Every class is a private, live lesson between one student and one tutor — never a group class — so the full lesson is focused on your child's learning.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Can we choose a female tutor?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Yes. Al Haram has both male and female tutors, and you can request a female tutor for your daughter or for yourself when you book — simply mention it in the form or on WhatsApp.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Do you teach adults as well as children?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Yes — classes are for kids and adults. Whether it is your child's first Qaida lesson or your own return to Tajweed and Hifz, lessons are planned around the student's age and level.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>We live outside Pakistan. What about time differences?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>That is completely normal — our students join from the UK, USA, Canada and around the world. Your class time is agreed in your own local time zone, so there is nothing to convert.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What are the fees?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Fees depend on the course and how many classes per week you choose, and they are shared with you after your free trial. Ask us on WhatsApp and we will explain everything clearly before you decide — with no obligation.</p></div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What do we need for online classes?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="a"><p>Just a phone, tablet or laptop with an internet connection. We will guide you through everything else when your trial is arranged.</p></div>
+      </details>
+    </div>
+
+    <div style="height:2.6rem"></div>
+
+    <div class="banner reveal">
+      <h2>Your child's first class could be this week</h2>
+      <p>Three days of free trial classes, a tutor chosen for your family, and timings that fit your life — wherever in the world you are.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#book">Book 3-Day Free Trial</a>
+        <a class="btn btn-ghost" href="https://wa.me/923449514523" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" style="text-decoration:none">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 1.8 4.5 2.6 7 2.6V19c-2.5 0-5-.8-7-2.6C10 18.2 7.5 19 5 19V5.6C7.5 5.6 10 4.8 12 3Z"/><path d="M12 3v15.4"/></svg>
+          </span>
+          <span class="brand-name"><b style="color:#fff">Al Haram</b><span>Online Quran Academy</span></span>
+        </a>
+        <p>One-to-one online Quran classes for kids and adults — from Islamabad to families in Pakistan, the UK, the USA, Canada and worldwide.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul class="foot-links">
+          <li><a href="#courses">Noorani Qaida</a></li>
+          <li><a href="#courses">Nazra — Quran Reading</a></li>
+          <li><a href="#courses">Hifz — Memorisation</a></li>
+          <li><a href="#courses">Tajweed</a></li>
+          <li><a href="#courses">Islamic Studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li><a href="https://wa.me/923449514523" target="_blank" rel="noopener">WhatsApp: +92 344 9514523</a></li>
+          <li><a href="mailto:hafiznaseer336@gmail.com">hafiznaseer336@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/AlHaram.Qurann.Academy" target="_blank" rel="noopener">Facebook — Al Haram Quran Academy</a></li>
+          <li><a href="#book">Book a free trial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© Al Haram Online Quran Academy · Islamabad, Pakistan · Teaching worldwide online</span>
+      <span class="demo-tag">Demo Preview</span>
+    </div>
+  </div>
+</footer>
+
+<span class="wa-label" aria-hidden="true">Chat with us</span>
+<a class="wa-float" href="https://wa.me/923449514523?text=Assalam-o-Alaikum%2C%20I%20have%20a%20question%20about%20Quran%20classes%20at%20Al%20Haram%20Online%20Quran%20Academy." target="_blank" rel="noopener" aria-label="Chat with Al Haram Online Quran Academy on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header shadow */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* Scroll reveals */
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: .12, rootMargin: "0px 0px -40px 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Live time-zone clocks */
+  var clocks = document.querySelectorAll(".clock[data-tz]");
+  function tick(){
+    clocks.forEach(function(el){
+      try {
+        el.textContent = new Intl.DateTimeFormat("en-GB", {
+          hour:"2-digit", minute:"2-digit", hour12:true, timeZone: el.getAttribute("data-tz")
+        }).format(new Date());
+      } catch(e) { el.textContent = ""; }
+    });
+  }
+  if (clocks.length) { tick(); setInterval(tick, 20000); }
+
+  /* Course cards -> preselect course in the form */
+  var courseSelect = document.getElementById("fCourse");
+  document.querySelectorAll("[data-course]").forEach(function(link){
+    link.addEventListener("click", function(){
+      var wanted = link.getAttribute("data-course");
+      for (var i = 0; i < courseSelect.options.length; i++) {
+        if (courseSelect.options[i].text === wanted) { courseSelect.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  /* Booking form -> WhatsApp */
+  var form = document.getElementById("trialForm");
+  var ok = document.getElementById("formOk");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var country = document.getElementById("fCountry").value;
+    var course = courseSelect.value;
+    if (!name || !country || !course) {
+      form.reportValidity();
+      return;
+    }
+    var student = document.getElementById("fFor").value;
+    var time = document.getElementById("fTime").value;
+    var tutor = document.getElementById("fTutor").value;
+    var lines = [
+      "Assalam-o-Alaikum, I would like to book a 3-day FREE TRIAL at Al Haram Online Quran Academy.",
+      "",
+      "Name: " + name,
+      "Country / Time Zone: " + country,
+      "Course: " + course,
+      "Classes for: " + student,
+      "Preferred time: " + time,
+      "Tutor preference: " + tutor,
+      "",
+      "Please arrange my free trial classes. Jazakum Allahu Khairan."
+    ];
+    var url = "https://wa.me/923449514523?text=" + encodeURIComponent(lines.join("\n"));
+    ok.classList.add("show");
+    window.open(url, "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
