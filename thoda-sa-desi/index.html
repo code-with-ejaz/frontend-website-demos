@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Thoda Sa Desi — Monthly Mess in Seeb &amp; Al Khoud, Muscat</title>
+<meta name="description" content="Thoda Sa Desi cloud kitchen, Muscat. 4-week Monthly Mess lunch + dinner for 32 OMR. Delivery in Seeb, Al Hail, Mabelah, Al Khoud and Al Mawalah. Join on WhatsApp.">
+<meta name="theme-color" content="#14532d">
+<!--
+  DEMO WEBSITE — built by Ejaz Ahmad for Thoda Sa Desi, Muscat, Oman.
+  Client asked for demo on WhatsApp 2026-12-16. NOT published, NOT sent —
+  awaiting Ejaz approval.
+  Verified facts (phase3-research-50.md, snippet-only): cloud kitchen;
+  4-week Monthly Mess lunch+dinner 32 OMR; delivery Seeb / Al Hail /
+  Mabelah / Al Khoud / Al Mawalah; Instagram @thodasadesi.oman;
+  WhatsApp +968 7845 0602.
+  Weekly dish names are NOT in sources — table cells are labelled
+  sample/to-confirm placeholders, to be replaced with client's real chart.
+-->
+<style>
+:root{
+  --bg:#fffaf0;--surface:#fff;--ink:#1c2a1e;--muted:#5d6f5f;
+  --brand:#166534;--brand-dark:#14532d;--brand2:#ea7a1f;--gold:#f2b33d;
+  --wa:#25d366;--wa-ink:#06351a;--line:#e7e2cf;--radius:18px;
+  --shadow-sm:0 2px 10px rgba(20,60,30,.07);--shadow:0 10px 30px rgba(20,60,30,.12);
+  --shadow-lg:0 22px 48px rgba(20,60,30,.20);--header-h:64px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - clamp(32px,6vw,64px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:3px;border-radius:6px}
+
+header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(255,250,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(1rem,.95rem + .4vw,1.15rem);min-height:44px}
+.logo-mark{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;background:radial-gradient(circle at 35% 30%,var(--gold),var(--brand2) 55%,var(--brand));transition:transform .35s var(--ease)}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.nav-links{display:none;gap:26px;font-weight:600;color:var(--muted)}
+.nav-links a{position:relative;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--brand2),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover{color:var(--brand-dark)}
+.nav-links a:hover::after{transform:scaleX(1)}
+@media(min-width:920px){.nav-links{display:flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 8px 22px rgba(37,211,102,.35)}
+.btn-wa:hover{box-shadow:0 14px 30px rgba(37,211,102,.45)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-small{min-height:44px;padding:9px 18px;font-size:.92rem}
+
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(242,179,61,.45),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(234,122,31,.35),transparent 60%),linear-gradient(135deg,#0d3b21,#166534 55%,#1d7a44)}
+.hero-inner{padding:clamp(52px,9vw,96px) 0 clamp(64px,10vw,104px);max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.08;margin:20px 0 16px;letter-spacing:-.5px}
+.hero h1 .accent{color:var(--gold)}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.25rem);color:#e8f3e9;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 16px;font-weight:700;font-size:.95rem;transition:transform .25s var(--ease),background .25s}
+.fact:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.fact b{color:var(--gold)}
+
+section{padding:clamp(48px,8vw,84px) 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head .kicker{color:var(--brand2);font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:.82rem}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:8px 0 10px;letter-spacing:-.4px}
+.sec-head p{color:var(--muted)}
+
+.plan-grid{display:grid;gap:20px}
+@media(min-width:820px){.plan-grid{grid-template-columns:1.25fr 1fr}}
+.plan-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,36px);box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.plan-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.plan-card.featured{background:linear-gradient(160deg,#14532d,#166534);color:#fff;border:none;position:relative;overflow:hidden}
+.plan-card.featured::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(circle,rgba(242,179,61,.5),transparent 70%)}
+.price{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:900;line-height:1;margin:14px 0 4px}
+.price small{font-size:1rem;font-weight:700;opacity:.85}
+.plan-card ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px;position:relative;z-index:1}
+.plan-card li{display:flex;gap:10px;align-items:flex-start}
+.plan-card li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;background:rgba(242,179,61,.25);color:var(--gold)}
+.plan-card:not(.featured) li::before{background:#e6f4ea;color:var(--brand)}
+.tag{display:inline-block;background:var(--gold);color:#4a2c00;font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.6px;position:relative;z-index:1}
+.note{color:var(--muted);font-size:.92rem;margin-top:14px}
+
+.week-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px;transition:all .25s var(--ease)}
+.tab:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(22,101,52,.3)}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#f3f8f1;color:var(--brand-dark);font-size:.88rem;text-transform:uppercase;letter-spacing:.6px}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#fff7e8}
+tbody tr:last-child td{border-bottom:none}
+td.day{font-weight:800;white-space:nowrap}
+.sample{color:var(--muted);font-style:italic}
+.sample-badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;font-style:normal;vertical-align:middle}
+
+.areas{display:flex;flex-wrap:wrap;gap:12px}
+.area{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:800;display:inline-flex;gap:8px;align-items:center;transition:all .25s var(--ease)}
+.area:hover{border-color:var(--brand2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.steps{display:grid;gap:18px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.step-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.15rem;background:linear-gradient(135deg,var(--brand2),var(--gold));margin-bottom:16px}
+.step h3{margin-bottom:8px;font-size:1.12rem}
+.step p{color:var(--muted)}
+
+.cta-band{background:linear-gradient(135deg,#0d3b21,#166534);color:#fff;border-radius:26px;padding:clamp(32px,6vw,56px);text-align:center;box-shadow:var(--shadow-lg)}
+.cta-band h2{font-size:clamp(1.6rem,4.5vw,2.4rem);margin-bottom:12px}
+.cta-band p{color:#ddefdd;max-width:520px;margin:0 auto 28px}
+footer{background:#0d2b18;color:#b9d2ba;padding:44px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{font-weight:700;color:#fff}
+footer a:hover{color:var(--gold)}
+.order-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,250,240,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.order-bar .btn{width:100%}
+@media(min-width:920px){.order-bar{display:none}footer{padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* === Upgrade: responsive, hover, animation === */
+:root{--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+img,svg{max-width:100%;height:auto}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero::before{width:340px;height:340px;right:-80px;top:-120px;background:radial-gradient(circle,rgba(242,179,61,.55),transparent 70%);animation:floaty 9s ease-in-out infinite}
+.hero::after{width:260px;height:260px;left:-70px;bottom:-110px;background:radial-gradient(circle,rgba(37,211,102,.35),transparent 70%);animation:floaty 11s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(22px) scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{to{background-position:200% center}}
+.hero-inner{position:relative;z-index:1}
+.hero-inner>*{animation:rise .8s var(--ease) both}
+.hero-inner>*:nth-child(2){animation-delay:.08s}.hero-inner>*:nth-child(3){animation-delay:.16s}
+.hero-inner>*:nth-child(4){animation-delay:.24s}.hero-inner>*:nth-child(5){animation-delay:.32s}
+.hero h1 .accent{background:linear-gradient(90deg,var(--gold),#ffe29a,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.5s linear infinite}
+.eyebrow{animation:popIn .6s var(--ease-spring) both}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn-wa:hover{transform:translateY(-3px) scale(1.02)}
+.btn-ghost:hover{transform:translateY(-3px)}
+.fact{cursor:default}.fact:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.plan-card,.step,.area,.table-wrap{will-change:transform}
+.plan-card:hover,.step:hover{transform:translateY(-7px)}
+.step-num{transition:transform .35s var(--ease-spring)}
+.step:hover .step-num{transform:scale(1.12) rotate(-6deg)}
+.area:hover{transform:translateY(-4px) scale(1.04)}
+.tab:active{transform:scale(.96)}
+.tab[aria-selected="true"]{transform:translateY(-2px) scale(1.03)}
+#menu-body tr{animation:rise .45s var(--ease) both}
+#menu-body tr:nth-child(2){animation-delay:.04s}#menu-body tr:nth-child(3){animation-delay:.08s}
+#menu-body tr:nth-child(4){animation-delay:.12s}#menu-body tr:nth-child(5){animation-delay:.16s}
+#menu-body tr:nth-child(6){animation-delay:.2s}#menu-body tr:nth-child(7){animation-delay:.24s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.cta-band{position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-100px;top:-140px;background:radial-gradient(circle,rgba(242,179,61,.5),transparent 70%);animation:floaty 10s ease-in-out infinite}
+.cta-band>*{position:relative;z-index:1}
+.order-bar{animation:rise .6s var(--ease) .4s both}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px rgba(20,60,30,.12)}
+/* Tablet */
+@media(min-width:600px) and (max-width:900px){
+ .hero-inner{max-width:640px}.steps{grid-template-columns:repeat(2,1fr)}
+ .steps .step:last-child{grid-column:span 2}
+ .plan-grid{grid-template-columns:1fr 1fr}
+ table{min-width:0}th,td{padding:14px}
+}
+/* Small phones */
+@media(max-width:420px){
+ .wrap{width:calc(100% - 28px)}
+ .hero-cta .btn{width:100%}
+ .hero-facts{gap:8px}.fact{flex:1 1 100%;text-align:center}
+ .week-tabs{gap:8px}.tab{flex:1 1 40%;padding:10px 8px}
+ table{min-width:480px}th,td{padding:12px 14px}
+ .btn-small{padding:9px 14px;font-size:.88rem}
+ .logo span:last-child{font-size:.98rem}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+}
+/* Large desktop */
+@media(min-width:1280px){.wrap{width:min(1200px,100% - 64px)}.hero h1{font-size:4.2rem}}
+@media(hover:none){.btn:hover,.plan-card:hover,.step:hover,.area:hover,.fact:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">T</span><span>Thoda Sa Desi</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#plan">Monthly Mess</a>
+      <a href="#menu">Weekly Menu</a>
+      <a href="#areas">Delivery Areas</a>
+      <a href="#join">How to Join</a>
+    </nav>
+    <a class="btn btn-wa btn-small" href="https://wa.me/96878450602?text=Assalam-o-Alaikum%2C%20Monthly%20Mess%20join%20karna%20hai.%20Mera%20area%3A%20" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap"><div class="hero-inner">
+      <span class="eyebrow">☁ Cloud Kitchen · Muscat, Oman</span>
+      <h1>Ghar jaisa khana,<br><span class="accent">har roz</span> aapke darwaze par.</h1>
+      <p>Thoda Sa Desi ka <b>4-week Monthly Mess</b> — lunch aur dinner, poora mahina, bina roz khana banane ki tension ke.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/96878450602?text=Assalam-o-Alaikum%2C%20Monthly%20Mess%20join%20karna%20hai.%20Mera%20area%3A%20" target="_blank" rel="noopener">Join on WhatsApp</a>
+        <a class="btn btn-ghost" href="#menu">See Weekly Menu</a>
+      </div>
+      <div class="hero-facts">
+        <span class="fact"><b>32 OMR</b> · 4 weeks</span>
+        <span class="fact"><b>Lunch + Dinner</b> included</span>
+        <span class="fact">Delivery: <b>Seeb · Al Khoud</b> &amp; nearby</span>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Monthly Mess Plan</span>
+        <h2>Ek plan, poora mahina sorted</h2>
+        <p>Roz ka khana, week-wise menu chart ke saath — taake aapko pehle se pata ho aaj lunch aur dinner mein kya hai.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan-card featured reveal">
+          <span class="tag">Monthly Mess</span>
+          <div class="price">32 <small>OMR / 4 weeks</small></div>
+          <p>Lunch + dinner, 4-week rotating menu.</p>
+          <ul>
+            <li>4-week week-wise menu chart — har week alag menu</li>
+            <li>Lunch aur dinner dono included</li>
+            <li>Delivery aapke area mein — Seeb, Al Hail, Mabelah, Al Khoud, Al Mawalah</li>
+            <li>Join karna asaan — sirf WhatsApp message</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/96878450602?text=Assalam-o-Alaikum%2C%20Monthly%20Mess%20(32%20OMR)%20join%20karna%20hai.%20Mera%20area%3A%20" target="_blank" rel="noopener">Join Monthly Mess</a>
+        </article>
+        <article class="plan-card reveal d1">
+          <h3 style="font-size:1.3rem">Kyun Monthly Mess?</h3>
+          <ul>
+            <li>Roz khana banane aur bazaar ki tension khatam</li>
+            <li>Menu pehle se clear — flyer zoom karne ki zaroorat nahi</li>
+            <li>Bachelors aur working logon ke liye perfect</li>
+            <li>Desi ghar jaisa taste, cloud kitchen se fresh</li>
+          </ul>
+          <p class="note">Plan ki mazeed details — start date, delivery timing aur payment — WhatsApp par confirm ho jayengi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" style="background:#fdf3df">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Weekly Menu Chart</span>
+        <h2>Aaj lunch mein kya hai?</h2>
+        <p>4-week rotating chart — week select karein aur poora menu saaf text mein dekhein, bina flyer zoom kiye.</p>
+      </div>
+      <div class="week-tabs reveal" role="tablist" aria-label="Menu weeks">
+        <button class="tab" role="tab" aria-selected="true" data-week="1">Week 1</button>
+        <button class="tab" role="tab" aria-selected="false" data-week="2">Week 2</button>
+        <button class="tab" role="tab" aria-selected="false" data-week="3">Week 3</button>
+        <button class="tab" role="tab" aria-selected="false" data-week="4">Week 4</button>
+      </div>
+      <div class="table-wrap reveal d1">
+        <table>
+          <thead><tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr></thead>
+          <tbody id="menu-body"></tbody>
+        </table>
+      </div>
+      <p class="note">⚠ Demo note: dish names abhi <b>sample / to-confirm</b> hain — client ka asal week-wise chart milte hi yahan real dishes aa jayengi.</p>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Delivery Areas</span>
+        <h2>Hum kahan deliver karte hain?</h2>
+        <p>Muscat ke in areas mein Monthly Mess delivery available hai:</p>
+      </div>
+      <div class="areas reveal">
+        <span class="area">📍 Seeb</span>
+        <span class="area">📍 Al Hail</span>
+        <span class="area">📍 Mabelah</span>
+        <span class="area">📍 Al Khoud</span>
+        <span class="area">📍 Al Mawalah</span>
+      </div>
+      <p class="note">Aapka area list mein nahi hai? WhatsApp par pooch lein — shayad delivery ho jaye.</p>
+    </div>
+  </section>
+
+  <section id="join" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">How to Join</span>
+        <h2>Sirf 3 steps mein shuru karein</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-num">1</div>
+          <h3>WhatsApp karein</h3>
+          <p>Button dabayein aur apna area aur start date bhej dein. Message pehle se likha hoga.</p>
+        </article>
+        <article class="step reveal d1">
+          <div class="step-num">2</div>
+          <h3>Plan confirm karein</h3>
+          <p>32 OMR / 4 weeks plan, delivery timing aur payment WhatsApp par confirm ho jayega.</p>
+        </article>
+        <article class="step reveal d2">
+          <div class="step-num">3</div>
+          <h3>Khana enjoy karein</h3>
+          <p>Lunch aur dinner time par aapke darwaze par. Menu chart yahin page par check karte rahein.</p>
+        </article>
+      </div>
+      <div class="cta-band reveal" style="margin-top:44px">
+        <h2>Monthly Mess join karna hai?</h2>
+        <p>Ek WhatsApp message se shuruaat karein — area batayein, baaki hum sambhal lenge.</p>
+        <a class="btn btn-wa" href="https://wa.me/96878450602?text=Assalam-o-Alaikum%2C%20Monthly%20Mess%20join%20karna%20hai.%20Mera%20area%3A%20" target="_blank" rel="noopener">Chat on WhatsApp · +968 7845 0602</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:#fff">Thoda Sa Desi</b> — Cloud Kitchen, Muscat, Oman<br>
+      <span>Monthly Mess · Lunch + Dinner · 32 OMR / 4 weeks</span>
+    </div>
+    <div>
+      <a href="https://wa.me/96878450602" target="_blank" rel="noopener">WhatsApp +968 7845 0602</a><br>
+      <a href="https://www.instagram.com/thodasadesi.oman" target="_blank" rel="noopener">Instagram @thodasadesi.oman</a>
+    </div>
+  </div>
+</footer>
+
+<div class="order-bar">
+  <a class="btn btn-wa" href="https://wa.me/96878450602?text=Assalam-o-Alaikum%2C%20Monthly%20Mess%20join%20karna%20hai.%20Mera%20area%3A%20" target="_blank" rel="noopener">Join Monthly Mess on WhatsApp</a>
+</div>
+
+<script>
+// Dish names are placeholders until the client's real chart is received.
+const days = ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
+const body = document.getElementById('menu-body');
+function renderWeek(week){
+  body.innerHTML = days.map(d =>
+    `<tr><td class="day">${d}</td>` +
+    `<td class="sample">Week ${week} lunch dish<span class="sample-badge">SAMPLE</span></td>` +
+    `<td class="sample">Week ${week} dinner dish<span class="sample-badge">SAMPLE</span></td></tr>`
+  ).join('');
+}
+renderWeek(1);
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected','false'));
+    tab.setAttribute('aria-selected','true');
+    renderWeek(tab.dataset.week);
+  });
+});
+
+// Scroll reveal + header shadow (respect reduced motion via CSS fallback)
+(function(){
+  var header=document.querySelector('header');
+  addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)},{passive:true});
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
