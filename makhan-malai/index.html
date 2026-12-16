@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Makhan Malai Restaurant — Karachi Biryani in Mussafah, Abu Dhabi</title>
+<meta name="description" content="Makhan Malai Restaurant, Mussaffah Shabia 12, Abu Dhabi. Real menu with prices: Karachi biryani, karahi, handi, tandoor and family packages. Order on WhatsApp.">
+<meta name="theme-color" content="#8f2a08">
+<!--
+  DEMO WEBSITE — built by Ejaz Ahmad for Makhan Malai Restaurant.
+  REAL MENU: transcribed 2026-12-16 from 7 menu photos sent by the client
+  on WhatsApp (pages 1,3,4,5,6,7,8 — page 2 missing, ask client for it).
+  Prices in AED as printed. Opening hours still unknown — do not invent.
+  Verified: Mussaffah Shabia 12, Opposite Fresh Basket Supermarket, Abu Dhabi;
+  phones 050 559 8443 / 050 281 1108; WhatsApp wa.me/971505598443;
+  Facebook makhanmalai.ae; Instagram @makhan_malai.ae.
+-->
+<style>
+  /* ============ Design tokens ============ */
+  :root{
+    --bg:#fff8ef; --surface:#ffffff; --ink:#2b1608; --muted:#7a5a44;
+    --brand:#b33a12; --brand-dark:#8f2a08; --brand2:#e07a1f; --gold:#f2b33d;
+    --green:#1f7a3d; --wa:#25d366; --wa-ink:#06351a;
+    --line:#f0ddc8; --line-strong:#e3c39e;
+    --radius:18px; --radius-sm:12px;
+    --shadow-sm:0 2px 10px rgba(90,40,0,.07);
+    --shadow:0 10px 30px rgba(90,40,0,.12);
+    --shadow-lg:0 22px 48px rgba(90,40,0,.20);
+    --header-h:64px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);
+    line-height:1.6;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);
+    overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--ink)}
+  .wrap{width:min(1120px,100% - clamp(32px,6vw,64px));margin-inline:auto}
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible{outline:3px solid var(--brand2);outline-offset:3px;border-radius:6px}
+  .btn:focus-visible,.order-bar a:focus-visible{outline-offset:2px}
+
+  /* ============ Header ============ */
+  header{position:sticky;top:0;z-index:50;height:var(--header-h);
+    background:rgba(255,248,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;
+    font-size:clamp(1rem,.95rem + .4vw,1.15rem);letter-spacing:.2px;min-height:44px;min-width:0}
+  .logo span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo-mark{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    color:#fff;font-weight:900;box-shadow:var(--shadow-sm);
+    background:radial-gradient(circle at 35% 30%,var(--gold),var(--brand2) 55%,var(--brand));
+    transition:transform .35s var(--ease)}
+  .nav-links{display:none;gap:clamp(16px,3vw,30px);font-weight:600;color:var(--muted)}
+  .nav-links a{position:relative;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;
+    transition:color .25s var(--ease)}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--brand2),var(--gold));
+    transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  @media(min-width:760px){.nav-links{display:flex}}
+  @media(max-width:420px){.logo span:last-child{display:none}}
+
+  /* ============ Buttons ============ */
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;font-weight:700;border-radius:999px;padding:12px 22px;min-height:48px;
+    font-size:1rem;line-height:1.2;text-align:center;cursor:pointer;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),
+      background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+  .btn:active{transform:translateY(1px) scale(.985)}
+  .btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 8px 20px rgba(37,211,102,.35)}
+  /* subtle shine sweep on WhatsApp buttons */
+  .btn-wa::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    transform:translateX(-120%);transition:transform .7s var(--ease)}
+  .btn-call{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+  .btn-sm{padding:10px 18px;min-height:44px;font-size:.94rem}
+  @media(max-width:480px){
+    .hero-cta .btn{flex:1 1 100%}
+    header .btn-sm{padding:10px 14px;font-size:.88rem}
+  }
+
+  /* ============ Hero ============ */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(640px 320px at 88% -12%,rgba(242,179,61,.55),transparent 60%),
+      radial-gradient(520px 340px at -12% 112%,rgba(224,122,31,.5),transparent 60%),
+      linear-gradient(135deg,#5c1503 0%,#8f2a08 45%,#b33a12 100%)}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.9) 1.2px,transparent 1.3px);
+    background-size:26px 26px}
+  .hero-inner{position:relative;z-index:1;display:grid;gap:clamp(24px,5vw,40px);align-items:center;
+    padding:clamp(44px,8vw,80px) 0 clamp(52px,9vw,92px)}
+  @media(min-width:900px){.hero-inner{grid-template-columns:1.15fr .85fr}}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;
+    letter-spacing:.8px;text-transform:uppercase}
+  h1{font-size:clamp(2.15rem,1.6rem + 4.5vw,3.7rem);line-height:1.07;
+    letter-spacing:-.5px;margin:16px 0 10px}
+  h1 .accent{color:var(--gold)}
+  .tagline{font-size:clamp(.95rem,.9rem + .5vw,1.15rem);font-weight:700;
+    letter-spacing:1px;text-transform:uppercase;color:#ffd9a8}
+  .hero p.lead{margin:16px 0 26px;font-size:clamp(1.02rem,1rem + .4vw,1.15rem);
+    color:#ffeedd;max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{margin-top:22px;font-size:.95rem;color:#ffd9a8;
+    display:flex;flex-wrap:wrap;gap:8px 20px}
+  .hero-meta a{padding:4px 0;border-bottom:1px dotted rgba(255,217,168,.6);
+    transition:color .25s var(--ease),border-color .25s var(--ease)}
+
+  /* CSS biryani plate */
+  .plate-wrap{display:grid;place-items:center;padding-top:14px}
+  .plate{width:min(330px,80vw);aspect-ratio:1;border-radius:50%;position:relative;
+    background:radial-gradient(circle,#fff 0 58%,#f3e3cf 59% 68%,#fff 69% 100%);
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    transition:transform .6s var(--ease)}
+  .plate::before{content:"";position:absolute;inset:13%;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 35%,#ffcf6e 0 12%,transparent 13%),
+      radial-gradient(circle at 68% 28%,#e07a1f 0 10%,transparent 11%),
+      radial-gradient(circle at 55% 62%,#b33a12 0 12%,transparent 13%),
+      radial-gradient(circle at 32% 72%,#1f7a3d 0 7%,transparent 8%),
+      radial-gradient(circle at 78% 66%,#f2b33d 0 9%,transparent 10%),
+      conic-gradient(from 20deg,#f6c453,#e8892a,#f9d976,#dd6b1a,#f6c453)}
+  .plate::after{content:"KARACHI\A BIRYANI";white-space:pre;position:absolute;inset:0;
+    display:grid;place-items:center;text-align:center;font-weight:900;letter-spacing:2px;
+    color:#5c1503;font-size:clamp(.95rem,.9rem + .5vw,1.1rem);
+    text-shadow:0 1px 0 rgba(255,255,255,.7)}
+  .steam{position:absolute;top:-9%;left:50%;transform:translateX(-50%);
+    font-size:1.5rem;opacity:.85;letter-spacing:14px;white-space:nowrap}
+
+  /* ============ Trust / info strip ============ */
+  .trust-strip{background:var(--surface);border-bottom:1px solid var(--line)}
+  .trust-inner{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;
+    padding:16px 0}
+  @media(min-width:820px){.trust-inner{grid-template-columns:repeat(4,1fr)}}
+  .trust-item{display:flex;align-items:center;gap:10px;padding:8px 4px;min-height:44px;
+    font-weight:600;font-size:.95rem;color:var(--muted)}
+  .trust-item .t-icon{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#ffe9d6,#ffd9ae);font-size:1.05rem;
+    transition:transform .35s var(--ease)}
+  .trust-item b{color:var(--ink)}
+
+  /* ============ Sections ============ */
+  section{padding:clamp(48px,8vw,76px) 0}
+  .section-head{max-width:46rem}
+  .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--brand);font-weight:800;
+    letter-spacing:1.8px;text-transform:uppercase;font-size:.8rem}
+  .kicker::before{content:"";width:28px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--brand),var(--gold))}
+  h2{font-size:clamp(1.65rem,1.35rem + 2.2vw,2.4rem);margin:10px 0 12px;
+    line-height:1.15;letter-spacing:-.3px}
+  .sub{color:var(--muted);max-width:42rem}
+  .divider{height:1px;border:0;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+
+  /* About cards: 1 → 2 → 3 columns */
+  .cards{display:grid;gap:16px;margin-top:30px;grid-template-columns:1fr}
+  @media(min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(20px,3vw,28px);box-shadow:var(--shadow-sm);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+  .card .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    font-size:1.45rem;margin-bottom:16px;background:linear-gradient(135deg,#ffe3c2,#ffd1a3);
+    transition:transform .35s var(--ease)}
+  .card h3{margin-bottom:6px;font-size:1.12rem}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* ============ Menu ============ */
+  .menu-band{background:linear-gradient(180deg,#fff3e2,#fff8ef);border-block:1px solid var(--line)}
+  .menu-grid{display:grid;gap:14px;margin-top:30px;grid-template-columns:1fr}
+  @media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+  .dish{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-sm);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+  .dish .dot{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    font-size:1.3rem;background:radial-gradient(circle at 35% 30%,#ffd98a,#f0a13c);
+    transition:transform .4s var(--ease)}
+  .dish .dish-body{min-width:0;flex:1}
+  .dish h3{font-size:1.04rem;line-height:1.3}
+  .dish p{color:var(--muted);font-size:.93rem;margin-top:3px}
+  .price{margin-left:auto;flex:none;font-weight:800;color:var(--green);
+    font-size:.88rem;line-height:1.35;text-align:right;padding-top:2px}
+  .tag{display:inline-block;background:#ffe9d6;color:var(--brand);font-size:.7rem;font-weight:800;
+    padding:2px 9px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase;
+    margin-left:6px;vertical-align:2px;white-space:nowrap}
+  @media(max-width:380px){
+    .dish{padding:16px 14px;gap:11px}
+    .dish .dot{width:42px;height:42px;font-size:1.15rem}
+    .price{font-size:.82rem}
+  }
+  .menu-note{margin-top:20px;color:var(--muted);font-size:.95rem}
+  .menu-cta{margin-top:18px}
+
+  /* ============ Visit / contact ============ */
+  .contact-grid{display:grid;gap:16px;margin-top:30px;grid-template-columns:1fr}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
+  .info-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);
+    align-items:flex-start}
+  .info-row:last-child{border-bottom:0}
+  .info-row b{flex:none;min-width:104px}
+  .info-row a{color:var(--brand-dark);font-weight:600;overflow-wrap:anywhere;
+    border-bottom:1px dotted var(--line-strong);
+    transition:color .25s var(--ease),border-color .25s var(--ease)}
+  @media(max-width:420px){.info-row{flex-direction:column;gap:2px}.info-row b{min-width:0}}
+  .map-box{border-radius:var(--radius);min-height:280px;display:grid;place-items:center;
+    text-align:center;padding:clamp(24px,4vw,36px);color:#fff;box-shadow:var(--shadow);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+    background:
+      linear-gradient(rgba(43,22,8,.45),rgba(43,22,8,.45)),
+      repeating-linear-gradient(0deg,#d9c3a5 0 2px,transparent 2px 46px),
+      repeating-linear-gradient(90deg,#d9c3a5 0 2px,transparent 2px 46px),
+      linear-gradient(135deg,#a9744a,#7c4a26)}
+  .map-box .pin{font-size:2.4rem;line-height:1;transition:transform .4s var(--ease)}
+  .map-box h3{margin:10px 0 4px;font-size:1.2rem}
+  .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+  /* ============ Footer ============ */
+  footer{background:linear-gradient(180deg,#341a09,#2b1608);color:#e8cdb2;
+    padding:44px 0 calc(108px + env(safe-area-inset-bottom,0px))}
+  @media(min-width:900px){footer{padding-bottom:44px}}
+  .footer-grid{display:grid;gap:22px}
+  @media(min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;align-items:start}}
+  footer h3{color:#fff;font-size:1.15rem;margin-bottom:8px}
+  footer h4{color:#ffd9a8;font-size:.85rem;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+  footer p,footer li{font-size:.95rem}
+  footer ul{list-style:none;display:grid;gap:4px}
+  footer li a{display:inline-flex;align-items:center;min-height:36px;padding:2px 0;
+    transition:color .25s var(--ease),transform .25s var(--ease)}
+  footer a{color:#ffd9a8;font-weight:600}
+  .footer-bottom{margin-top:30px;padding-top:18px;border-top:1px solid rgba(232,205,178,.22);
+    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+  .credit{font-size:.9rem;color:#b98f6d}
+
+  /* ============ Sticky mobile order bar ============ */
+  .order-bar{position:fixed;left:12px;right:12px;z-index:60;display:flex;gap:10px;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .order-bar a{flex:1;justify-content:center;min-height:52px;white-space:nowrap;
+    font-size:clamp(.9rem,.85rem + 1vw,1rem);padding-inline:12px;
+    box-shadow:0 12px 28px rgba(0,0,0,.28)}
+  @media(min-width:900px){.order-bar{display:none}}
+
+  /* ============ Back to top ============ */
+  .to-top{position:fixed;right:16px;z-index:55;width:48px;height:48px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+    font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);
+    display:grid;place-items:center;
+    bottom:calc(84px + env(safe-area-inset-bottom,0px));
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:opacity .35s var(--ease),transform .35s var(--ease),
+      visibility .35s,background-color .25s var(--ease),color .25s var(--ease)}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  @media(min-width:900px){.to-top{bottom:24px}}
+
+  /* ============ Scroll reveal ============ */
+  .reveal{opacity:0;transform:translateY(22px);
+    transition:opacity .65s var(--ease),transform .65s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-delay="1"]{transition-delay:.08s}
+  .reveal[data-delay="2"]{transition-delay:.16s}
+  .reveal[data-delay="3"]{transition-delay:.24s}
+  /* No-JS / no-IntersectionObserver fallback: content must never stay hidden */
+  .no-js .reveal{opacity:1;transform:none}
+
+  /* ============ Hover effects (real pointers only — no stuck touch hover) ============ */
+  @media(hover:hover) and (pointer:fine){
+    .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+    .nav-links a:hover{color:var(--brand)}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-wa:hover{box-shadow:0 14px 30px rgba(37,211,102,.45)}
+    .btn-wa:hover::after{transform:translateX(120%)}
+    .btn-call:hover{background:#3d2010;box-shadow:0 12px 26px rgba(43,22,8,.35)}
+    .btn-ghost:hover{border-color:var(--brand2);color:var(--brand-dark);
+      box-shadow:0 10px 24px rgba(90,40,0,.14)}
+    .hero-meta a:hover{color:#fff;border-color:#fff}
+    .plate:hover{transform:scale(1.03) rotate(1.5deg)}
+    .trust-item:hover .t-icon{transform:translateY(-3px) scale(1.07)}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+    .card:hover .icon{transform:scale(1.1) rotate(-4deg)}
+    .dish:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);
+      border-color:var(--gold)}
+    .dish:hover .dot{transform:scale(1.12) rotate(-5deg)}
+    .info-row a:hover{color:var(--brand);border-color:var(--brand)}
+    .map-box:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .map-box:hover .pin{transform:translateY(-5px) scale(1.08)}
+    footer li a:hover{color:#fff;transform:translateX(3px)}
+    .to-top:hover{background:var(--brand);color:#fff}
+  }
+
+  /* Gentle pulse on the mobile WhatsApp order button */
+  @media(max-width:899px){
+    .order-bar .btn-wa{animation:waPulse 2.6s var(--ease) infinite}
+  }
+  @keyframes waPulse{
+    0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.45)}
+    50%{box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 0 9px rgba(37,211,102,0)}
+  }
+
+
+  /* ============ Real menu: category nav, groups, weekly, family ============ */
+  .cat-nav{position:sticky;top:var(--header-h);z-index:40;margin-top:26px;
+    background:rgba(255,243,226,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:999px;padding:8px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cat-nav::-webkit-scrollbar{display:none}
+  .cat-chip{flex:none;border:1px solid transparent;background:transparent;color:var(--muted);
+    font:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;min-height:44px;
+    border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .cat-chip.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    box-shadow:0 8px 18px rgba(179,58,18,.35)}
+  .menu-group{margin-top:36px;scroll-margin-top:calc(var(--header-h) + 84px)}
+  .menu-group[hidden]{display:none}
+  .group-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .group-head h3{font-size:clamp(1.25rem,1.1rem + 1vw,1.55rem);letter-spacing:-.2px}
+  .group-head::after{content:"";flex:1;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold),transparent)}
+  .group-note{color:var(--muted);font-size:.95rem}
+  .menu-grid.compact{margin-top:16px}
+  .dish .price{white-space:normal;max-width:46%}
+  .price .aed{font-size:1rem;color:var(--brand-dark)}
+  .family-band{background:linear-gradient(135deg,#5c1503,#8f2a08 55%,#b33a12);
+    border-radius:var(--radius);padding:clamp(20px,4vw,32px);color:#ffeedd;box-shadow:var(--shadow)}
+  .family-band .group-head h3{color:#fff}
+  .family-band .group-note{color:#ffd9a8}
+  .family-band .dish{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+  .family-band .dish p{color:#ffd9a8}
+  .family-band .price,.family-band .price .aed{color:var(--gold)}
+  .weekly-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);
+    border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);
+    -webkit-overflow-scrolling:touch}
+  table.weekly{width:100%;border-collapse:collapse;min-width:560px;font-size:.97rem}
+  table.weekly th,table.weekly td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  table.weekly thead th{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    letter-spacing:.4px}
+  table.weekly tbody tr{transition:background-color .25s var(--ease)}
+  table.weekly tbody tr:last-child td{border-bottom:0}
+  table.weekly td.day{font-weight:800;color:var(--brand-dark);white-space:nowrap}
+  @media(max-width:640px){
+    table.weekly{min-width:0}
+    table.weekly thead{display:none}
+    table.weekly tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+    table.weekly td{border-bottom:0;padding:10px 14px}
+    table.weekly td.day{grid-column:1/-1;background:#fff3e2;padding-bottom:2px}
+    table.weekly td::before{content:attr(data-label);display:block;font-size:.72rem;
+      font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  }
+  @media(hover:hover) and (pointer:fine){
+    .cat-chip:hover{color:var(--brand-dark);transform:translateY(-1px)}
+    .cat-chip.active:hover{color:#fff}
+    table.weekly tbody tr:hover{background:#fff3e2}
+  }
+
+  /* ============ Reduced motion ============ */
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    .btn-wa::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Makhan Malai Restaurant — home"><span class="logo-mark">M</span><span>Makhan Malai</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a><a href="#menu">Menu</a><a href="#visit">Visit Us</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/971505598443?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">Mussafah · Abu Dhabi</span>
+        <h1>Makhan Malai <span class="accent">Restaurant</span></h1>
+        <div class="tagline">Hum Sab Ki Jaan, Karachi Hi Shaan</div>
+        <p class="lead">Authentic Pakistani flavours in the heart of Mussafah — famous Karachi biryani, fresh BBQ and karahi, made the way it should be.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/971505598443?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+          <a class="btn btn-ghost" href="#menu">See the Menu</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 Mussaffah Shabia 12, Opp. Fresh Basket Supermarket</span>
+          <a href="tel:+971505598443">📞 +971 50 559 8443</a>
+        </div>
+      </div>
+      <div class="plate-wrap" aria-hidden="true">
+        <div class="plate"><span class="steam">♨ ♨ ♨</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST / INFO STRIP -->
+  <div class="trust-strip">
+    <div class="wrap trust-inner">
+      <div class="trust-item"><span class="t-icon">🍚</span><span><b>Famous</b> Karachi Biryani</span></div>
+      <div class="trust-item"><span class="t-icon">🔥</span><span><b>Fresh</b> BBQ &amp; Karahi</span></div>
+      <div class="trust-item"><span class="t-icon">💬</span><span><b>Easy</b> WhatsApp Ordering</span></div>
+      <div class="trust-item"><span class="t-icon">📍</span><span><b>Mussaffah Shabia 12</b>, Abu Dhabi</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Welcome</div>
+        <h2>Your gateway to the authentic flavours of Pakistan</h2>
+        <p class="sub">From Karachi's famous biryani to smoky BBQ and slow-cooked karahi — Makhan Malai brings the taste of home to Abu Dhabi. Fresh spices, generous portions, and food made with care, every day.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><div class="icon">🍚</div><h3>Famous Karachi Biryani</h3><p>The dish everyone talks about — layered, spicy and full of flavour, just like Karachi.</p></div>
+        <div class="card reveal" data-delay="1"><div class="icon">🔥</div><h3>Fresh BBQ &amp; Karahi</h3><p>Charcoal-grilled kebabs and karahi cooked to order, served hot with fresh naan.</p></div>
+        <div class="card reveal" data-delay="2"><div class="icon">💬</div><h3>Easy WhatsApp Ordering</h3><p>One tap to order. Message us on WhatsApp and your food is on its way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><hr class="divider"></div>
+
+  <!-- MENU : real menu transcribed from client's WhatsApp menu photos (page 2 missing) -->
+  <section id="menu" class="menu-band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Our Menu</div>
+        <h2>Full menu, real prices</h2>
+        <p class="sub">Karachi biryani, karahi, handi, tandoor breads and family packages — all prices in AED, straight from our menu.</p>
+      </div>
+      <nav class="cat-nav reveal" aria-label="Menu categories"><button type="button" class="cat-chip active" data-filter="all" aria-pressed="true">All Menu</button><button type="button" class="cat-chip" data-filter="rice" aria-pressed="false">Rice Delights</button><button type="button" class="cat-chip" data-filter="handi" aria-pressed="false">Handi Delicacies</button><button type="button" class="cat-chip" data-filter="assorted" aria-pressed="false">Assorted Delicacies</button><button type="button" class="cat-chip" data-filter="karahi" aria-pressed="false">Karahi</button><button type="button" class="cat-chip" data-filter="tandoor" aria-pressed="false">Tandoor</button><button type="button" class="cat-chip" data-filter="treats" aria-pressed="false">Treats &amp; Beverages</button><button type="button" class="cat-chip" data-filter="family" aria-pressed="false">Family Packages</button><button type="button" class="cat-chip" data-filter="weekly" aria-pressed="false">Weekly Specials</button></nav>
+      
+      <div class="menu-group" data-cat="rice" id="menu-rice"><div class="group-head"><h3>🍚 Rice Delights / Karachi Biryani</h3></div><p class="group-note">Our famous Karachi-style biryani and rice specials.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Al Rehman Biryani — Chicken <span class="tag">Signature</span></h3><p>Signature Karachi biryani with chicken.</p></div><div class="price"><span class="aed">AED 16</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Al Rehman Biryani — Mutton <span class="tag">Signature</span></h3><p>Signature Karachi biryani with mutton.</p></div><div class="price"><span class="aed">AED 25</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Al Rehman Biryani — Rice</h3><p>Biryani rice.</p></div><div class="price"><span class="aed">AED 10</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>White Rice</h3></div><div class="price"><span class="aed">AED 4</span></div></div><div class="dish reveal"><div class="dot">🍖</div><div class="dish-body"><h3>Peshawari Chapli Kabab</h3></div><div class="price"><span class="aed">Single AED 12 · Double AED 21</span></div></div></div></div>
+      <div class="menu-group" data-cat="handi" id="menu-handi"><div class="group-head"><h3>🍲 Handi Delicacies</h3></div><p class="group-note">Rich, creamy handi specials.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🍲</div><div class="dish-body"><h3>Chicken Irani Handi</h3></div><div class="price"><span class="aed">AED 33</span></div></div><div class="dish reveal"><div class="dot">🍲</div><div class="dish-body"><h3>Butter Chicken</h3></div><div class="price"><span class="aed">AED 33</span></div></div><div class="dish reveal"><div class="dot">🍲</div><div class="dish-body"><h3>Chicken Achari Handi</h3></div><div class="price"><span class="aed">AED 33</span></div></div><div class="dish reveal"><div class="dot">🍲</div><div class="dish-body"><h3>Chicken Chatkhara Handi</h3></div><div class="price"><span class="aed">AED 31</span></div></div><div class="dish reveal"><div class="dot">🍲</div><div class="dish-body"><h3>Chicken Kashmiri Handi</h3></div><div class="price"><span class="aed">AED 35</span></div></div></div></div>
+      <div class="menu-group" data-cat="assorted" id="menu-assorted"><div class="group-head"><h3>🥘 Assorted Delicacies</h3></div><p class="group-note">Everyday favourites, dal and qorma.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Dal Chana</h3></div><div class="price"><span class="aed">Half AED 5 · Full AED 11</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Dal Mash</h3></div><div class="price"><span class="aed">Half AED 5 · Full AED 11</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Shahi Dal Mash</h3></div><div class="price"><span class="aed">AED 15</span></div></div><div class="dish reveal"><div class="dot">🥦</div><div class="dish-body"><h3>Mixed Vegetables</h3></div><div class="price"><span class="aed">Half AED 6 · Full AED 12</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Vegetable Gosht</h3><p>Served with roti.</p></div><div class="price"><span class="aed">AED 17</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Dal Gosht</h3><p>Served with roti.</p></div><div class="price"><span class="aed">AED 17</span></div></div><div class="dish reveal"><div class="dot">🍗</div><div class="dish-body"><h3>Chicken Qorma</h3><p>Served with roti.</p></div><div class="price"><span class="aed">AED 16</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Beef Qorma</h3><p>Served with roti.</p></div><div class="price"><span class="aed">AED 18</span></div></div><div class="dish reveal"><div class="dot">🥘</div><div class="dish-body"><h3>Mutton Qorma</h3><p>Served with roti.</p></div><div class="price"><span class="aed">AED 20</span></div></div></div></div>
+      <div class="menu-group" data-cat="karahi" id="menu-karahi"><div class="group-head"><h3>🍳 Karahi</h3></div><p class="group-note">Cooked fresh to order in the karahi.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Chicken Lahori Karahi</h3></div><div class="price"><span class="aed">Half AED 30 · Full AED 55</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Chicken White Special Karahi</h3></div><div class="price"><span class="aed">Half AED 33 · Full AED 57</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Chicken Makhni Karahi</h3></div><div class="price"><span class="aed">Half AED 33 · Full AED 59</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Chicken Achari Karahi</h3></div><div class="price"><span class="aed">Half AED 33 · Full AED 59</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Mutton Lahori Karahi</h3></div><div class="price"><span class="aed">Per Person AED 27 · Half AED 50 · Full AED 95</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Mutton White Karahi</h3></div><div class="price"><span class="aed">Half AED 50 · Full AED 95</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Mutton Makhni Karahi</h3></div><div class="price"><span class="aed">Half AED 52 · Full AED 97</span></div></div><div class="dish reveal"><div class="dot">🍳</div><div class="dish-body"><h3>Mutton Achari Karahi</h3></div><div class="price"><span class="aed">Half AED 50 · Full AED 95</span></div></div></div></div>
+      <div class="menu-group" data-cat="tandoor" id="menu-tandoor"><div class="group-head"><h3>🫓 Tandoor</h3></div><p class="group-note">Fresh breads from the tandoor.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Roti</h3></div><div class="price"><span class="aed">AED 1.50</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Sada Nan</h3></div><div class="price"><span class="aed">AED 2</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Lahori Kulcha</h3></div><div class="price"><span class="aed">AED 2</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Roghni Nan</h3></div><div class="price"><span class="aed">AED 4</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Kandhari Nan</h3></div><div class="price"><span class="aed">AED 3</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Garlic Nan</h3></div><div class="price"><span class="aed">AED 4</span></div></div><div class="dish reveal"><div class="dot">🫓</div><div class="dish-body"><h3>Butter Nan</h3></div><div class="price"><span class="aed">AED 4</span></div></div><div class="dish reveal"><div class="dot">🧺</div><div class="dish-body"><h3>Family Nan Basket</h3></div><div class="price"><span class="aed">AED 10</span></div></div></div></div>
+      <div class="menu-group" data-cat="treats" id="menu-treats"><div class="group-head"><h3>🍮 Treats & Beverages</h3></div><p class="group-note">Something sweet, something fresh.</p><div class="menu-grid compact"><div class="dish reveal"><div class="dot">🍮</div><div class="dish-body"><h3>Badami Kheer</h3></div><div class="price"><span class="aed">AED 7</span></div></div><div class="dish reveal"><div class="dot">🥛</div><div class="dish-body"><h3>Fresh Lassi</h3><p>Saltish or sweet.</p></div><div class="price"><span class="aed">AED 5</span></div></div><div class="dish reveal"><div class="dot">🍋</div><div class="dish-body"><h3>Fresh Lime with Soft Drinks</h3></div><div class="price"><span class="aed">AED 4</span></div></div></div></div>
+      <div class="menu-group" data-cat="family" id="menu-family"><div class="family-band">
+        <div class="group-head"><h3>👨‍👩‍👧‍👦 Family Packages</h3></div>
+        <p class="group-note">Big biryani packs for the whole family — order ahead on WhatsApp.</p>
+        <div class="menu-grid compact"><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>1kg Chicken Biryani</h3><p>12 pcs chicken, 6 shami kabab, 1.5L drink — serves 6 persons.</p></div><div class="price"><span class="aed">AED 105</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>1kg Mutton Biryani</h3><p>Family pack — serves 6 persons.</p></div><div class="price"><span class="aed">AED 130</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>1kg Beef Biryani</h3><p>Family pack — serves 6 persons.</p></div><div class="price"><span class="aed">AED 130</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>1kg Vegetable Biryani</h3><p>Family pack — serves 6 persons.</p></div><div class="price"><span class="aed">AED 70</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Half kg Chicken Biryani</h3></div><div class="price"><span class="aed">AED 55</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Half kg Mutton Biryani</h3></div><div class="price"><span class="aed">AED 75</span></div></div><div class="dish reveal"><div class="dot">🍚</div><div class="dish-body"><h3>Half kg Beef Biryani</h3></div><div class="price"><span class="aed">AED 68</span></div></div></div></div></div>
+      <div class="menu-group" data-cat="weekly" id="menu-weekly">
+        <div class="group-head"><h3>📅 Special Day Weekly Menu</h3></div>
+        <p class="group-note">A different special every day — lunch and dinner.</p>
+        <div class="weekly-wrap reveal"><table class="weekly">
+          <thead><tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr></thead>
+          <tbody><tr><td class="day">Saturday</td><td data-label="Lunch">Mutton Biryani</td><td data-label="Dinner">Mutton Karahi</td></tr><tr><td class="day">Sunday</td><td data-label="Lunch">Mutton Biryani</td><td data-label="Dinner">Chicken Haleem</td></tr><tr><td class="day">Monday</td><td data-label="Lunch">Curry Pakora</td><td data-label="Dinner">Shahi Daal Mash</td></tr><tr><td class="day">Tuesday</td><td data-label="Lunch">Balti Gosht</td><td data-label="Dinner">Black Chana</td></tr><tr><td class="day">Wednesday</td><td data-label="Lunch">Curry Pakora</td><td data-label="Dinner">Chicken Korma</td></tr><tr><td class="day">Thursday</td><td data-label="Lunch">Haleem</td><td data-label="Dinner">Aloo Gosht</td></tr><tr><td class="day">Friday</td><td data-label="Lunch">Mutton Biryani</td><td data-label="Dinner">Chicken Handi</td></tr></tbody></table></div>
+      </div>
+      <p class="menu-note reveal">Prices in AED. For today's specials and bulk/family orders, message us on WhatsApp.</p>
+      <p class="menu-cta reveal"><a class="btn btn-wa" href="https://wa.me/971505598443?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order" target="_blank" rel="noopener">💬 Order on WhatsApp</a></p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Visit Us</div>
+        <h2>Find us in Mussafah</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="card reveal">
+          <div class="info-row"><b>📍 Address</b><span>Mussaffah Shabia 12, Opposite Fresh Basket Supermarket, Abu Dhabi, UAE</span></div>
+          <div class="info-row"><b>📞 Phone</b><span><a href="tel:+971505598443">050 559 8443</a> · <a href="tel:+971502811108">050 281 1108</a></span></div>
+          <div class="info-row"><b>💬 WhatsApp</b><span><a href="https://wa.me/971505598443" target="_blank" rel="noopener">Chat &amp; order: +971 50 559 8443</a></span></div>
+          <!-- PLACEHOLDER: replace with confirmed opening hours -->
+          <div class="info-row"><b>🕐 Hours</b><span>Call or WhatsApp for today's timings</span></div>
+          <div class="socials">
+            <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/makhan_malai.ae" target="_blank" rel="noopener">Instagram @makhan_malai.ae</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/makhanmalai.ae" target="_blank" rel="noopener">Facebook @makhanmalai.ae</a>
+          </div>
+        </div>
+        <div class="map-box reveal" data-delay="1">
+          <div>
+            <div class="pin">📍</div>
+            <h3>Makhan Malai Restaurant</h3>
+            <p>Mussaffah Shabia 12, Abu Dhabi</p>
+            <!-- PLACEHOLDER: replace search link with exact Google Maps pin when client confirms -->
+            <p style="margin-top:16px"><a class="btn btn-wa btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Makhan+Malai+Restaurant+Mussaffah+Shabia+12+Abu+Dhabi" target="_blank" rel="noopener">Open in Google Maps</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Makhan Malai Restaurant</h3>
+        <p>Authentic Pakistani cuisine in Mussafah — famous Karachi biryani, fresh BBQ and karahi.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Mussaffah Shabia 12, Abu Dhabi</li>
+          <li><a href="tel:+971505598443">📞 050 559 8443</a> · <a href="tel:+971502811108">050 281 1108</a></li>
+          <li><a href="https://wa.me/971505598443" target="_blank" rel="noopener">💬 WhatsApp Order</a></li>
+          <li><a href="https://www.instagram.com/makhan_malai.ae" target="_blank" rel="noopener">Instagram @makhan_malai.ae</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Makhan Malai Restaurant · Mussafah, Abu Dhabi</span>
+      <span class="credit">Demo website by Ejaz Ahmad</span>
+    </div>
+  </div>
+</footer>
+
+<div class="order-bar">
+  <a class="btn btn-wa" href="https://wa.me/971505598443?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order" target="_blank" rel="noopener">💬 WhatsApp Order</a>
+  <a class="btn btn-call" href="tel:+971505598443">📞 Call</a>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Scroll-reveal (lightweight, reduced-motion safe) */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Back-to-top button */
+  var toTop = document.getElementById("toTop");
+  var ticking = false;
+  function onScroll(){
+    if (!ticking) {
+      window.requestAnimationFrame(function(){
+        toTop.classList.toggle("show", window.scrollY > 600);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  /* Smooth-scroll with sticky-header offset (scroll-padding-top handles the
+     native case; this keeps behaviour identical in older browsers) */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id.length > 1) {
+        var t = document.querySelector(id);
+        if (t) {
+          e.preventDefault();
+          var headerH = parseInt(getComputedStyle(document.documentElement)
+            .getPropertyValue("--header-h"), 10) || 64;
+          window.scrollTo({
+            top: t.getBoundingClientRect().top + window.scrollY - headerH - 12,
+            behavior: reduceMotion ? "auto" : "smooth"
+          });
+          history.replaceState(null, "", id);
+        }
+      }
+    });
+  });
+
+  /* Menu category filter tabs */
+  var chips = document.querySelectorAll(".cat-chip");
+  var groups = document.querySelectorAll(".menu-group");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function(c){
+        var on = c === chip;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      groups.forEach(function(g){
+        var show = f === "all" || g.getAttribute("data-cat") === f;
+        g.hidden = !show;
+        if (show) {
+          g.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+        }
+      });
+      if (f !== "all") {
+        var target = document.querySelector('.menu-group[data-cat="' + f + '"]');
+        if (target) {
+          var headerH = parseInt(getComputedStyle(document.documentElement)
+            .getPropertyValue("--header-h"), 10) || 64;
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - headerH - 76,
+            behavior: reduceMotion ? "auto" : "smooth"
+          });
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
