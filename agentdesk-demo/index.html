@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentDesk Demo — AI Agent Replies in Under a Minute</title>
+<meta name="description" content="See a managed AI agent reply to a new enquiry in under a minute, qualify it, book the next step, and escalate sensitive cases to a human.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#123524;color:#7ee2a8;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:16px 0 10px}
+.sub{color:#aebbd6;font-size:18px;max-width:720px;line-height:1.55}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+button{background:#16223c;color:#cfe0ff;border:1px solid #2a3c63;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:15px}
+button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.card{background:#111a2e;border:1px solid #22345c;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.time{color:#7ee2a8;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.msg{max-width:78%;padding:12px 15px;border-radius:16px;margin:12px 0;line-height:1.5}
+.cust{background:#1c2a47;margin-left:auto;border-bottom-right-radius:4px}
+.agent{background:#14301f;border:1px solid #1f5136;border-bottom-left-radius:4px}
+.who{font-size:12px;color:#8fa3c8;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.step{background:#111a2e;border:1px solid #22345c;border-radius:16px;padding:18px}
+.step b{color:#fff}.step p{color:#aebbd6;line-height:1.5;margin:8px 0 0}
+.cta{margin-top:30px;background:linear-gradient(135deg,#1d4ed8,#0f766e);border-radius:20px;padding:26px}
+.cta h2{margin:0 0 8px}.cta p{margin:0;color:#dbeafe;line-height:1.55}
+.note{color:#7d8dab;font-size:13px;margin-top:18px;line-height:1.6}
+</style></head><body><div class="wrap">
+<span class="badge">● Live demo concept · AgentDesk by Ejaz</span>
+<h1>Your next enquiry, answered in under a minute.</h1>
+<p class="sub">You don't need another tool. You need the work done. A managed AI agent replies instantly, qualifies the enquiry, books the next step — and a human approves anything sensitive.</p>
+
+<div class="tabs" id="tabs"></div>
+<div class="card"><div class="time" id="clock"></div><div id="chat"></div></div>
+
+<div class="steps">
+<div class="step"><b>1 · Instant reply</b><p>Evenings, weekends, peak hours — the first reply goes out in under a minute, not next working day.</p></div>
+<div class="step"><b>2 · Qualifies + books</b><p>Asks the right questions for your business and books the appointment, viewing, or call.</p></div>
+<div class="step"><b>3 · Human approves</b><p>Sensitive cases are escalated to you with a summary. Nothing risky goes out without your approval.</p></div>
+<div class="step"><b>4 · Weekly report</b><p>Enquiries handled, booked, and waiting — one clear summary every week.</p></div>
+</div>
+
+<div class="cta"><h2>Want this built around your business?</h2>
+<p>Reply to my email and I'll build a free demo using your own enquiry type and policies — you judge the actual conversation before deciding anything.</p></div>
+<p class="note">Demo conversations above are illustrative samples, built by Ejaz Ahmad (Web &amp; AI Automation Developer — AI agents, n8n automation, chatbots), Islamabad, Pakistan, working remotely. Your version would use your real services, prices, and policies, with human approval on sensitive replies.</p>
+</div>
+<script>
+const D={
+"Clinic":{clock:"Saturday 9:42 pm — clinic closed",chat:[["Patient","Hi, do you have any appointments this week for a check-up? I'm a new patient."],["Agent · replied in 38 seconds","Hello, and welcome! Yes — I can help with that. We have openings Tuesday 10:30 am and Thursday 3:00 pm for a new-patient check-up. Would either suit you?"],["Patient","Thursday 3pm please."],["Agent","Booked for Thursday 3:00 pm. You'll get a reminder the day before. Is there anything specific you'd like the dentist to look at?"]]},
+"Real Estate":{clock:"Sunday 8:15 pm — office closed",chat:[["Buyer","Hi, is the 3-bed on Maple Street still available? Can I view it this week?"],["Agent · replied in 41 seconds","Hello! Yes, Maple Street is still available. I can book you a viewing Wednesday 5:30 pm or Saturday 11:00 am. Are you buying to live in, or as an investment?"],["Buyer","To live in. Saturday 11 please."],["Agent","Booked — Saturday 11:00 am viewing. I've noted you're an owner-occupier and sent the agent a short brief before your visit."]]},
+"E-commerce":{clock:"Friday 11:07 pm — support closed",chat:[["Customer","Hi, I need to return a dress. The size isn't right. Order #4821."],["Agent · replied in 29 seconds","Sorry it wasn't the right fit! Order #4821 is within the 30-day return window. Would you like an exchange for another size, or a refund to your original payment method?"],["Customer","Exchange for medium please."],["Agent","Done — medium reserved, return label sent to your email. Your team member will approve the exchange once the return is scanned."]]},
+"Agency / Coach":{clock:"Tuesday 7:58 pm — founder offline",chat:[["Enquiry","Hi, we're a clothing brand launching soon. Can we book a discovery call?"],["Agent · replied in 35 seconds","Hello! Happy to help. Quick questions so the call is useful: what are you selling, when do you launch, and do you already have a store or audience?"],["Enquiry","Streetwear, launching in March, 2k Instagram followers, no store yet."],["Agent","Thank you — that's a good fit. I've booked your discovery call Thursday 2:00 pm and drafted a short research brief on your brand for approval before the call."]]}
+};
+const tabs=document.getElementById('tabs'),chat=document.getElementById('chat'),clock=document.getElementById('clock');
+function show(k){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));clock.textContent=D[k].clock;
+chat.innerHTML=D[k].chat.map(([w,m],i)=>`<div class="msg ${i%2?'agent':'cust'}"><div class="who">${w}</div>${m}</div>`).join('');}
+Object.keys(D).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b);});
+show('Clinic');
+</script></body></html>
