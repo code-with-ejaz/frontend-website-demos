@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechFix Computer Shop — Parts, Laptops &amp; Repair | Demo</title>
+<meta name="description" content="Demo website for a computer hardware shop: parts list with prices, laptop repair services, and WhatsApp enquiry. Built by Ejaz Ahmad.">
+<style>
+:root{--bg:#0b1220;--surface:#111a2e;--card:#16223c;--ink:#eef3ff;--muted:#9fb0d0;--brand:#2f7bff;--brand2:#00c2a8;--wa:#25d366;--line:#24345a;--radius:16px;--shadow:0 12px 32px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font-weight:800;font-size:1.15rem;display:flex;gap:10px;align-items:center}
+.logo .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));font-size:1.1rem}
+.logo small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.navlinks{display:flex;gap:20px;color:var(--muted);font-weight:600;font-size:.95rem}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#06351a;box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.hero{padding:64px 0 48px;background:radial-gradient(700px 340px at 85% -10%,rgba(47,123,255,.35),transparent 60%),radial-gradient(600px 300px at 5% 0%,rgba(0,194,168,.25),transparent 60%)}
+.badge{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--brand2);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;max-width:16ch}
+h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:56ch;margin:16px 0 26px;font-size:1.05rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:.92rem}
+.stats b{display:block;color:#fff;font-size:1.25rem}
+section{padding:52px 0}
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2rem)}
+.sec-head p{color:var(--muted);max-width:60ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card .icon{font-size:1.6rem;margin-bottom:10px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.93rem}
+.price{margin-top:12px;font-weight:800;color:var(--brand2)}
+.price small{color:var(--muted);font-weight:600}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(0,194,168,.15);color:var(--brand2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));font-weight:800;margin-bottom:12px}
+.step p{color:var(--muted);font-size:.93rem}
+.cta{background:linear-gradient(135deg,#12315f,#0a3d35);border:1px solid var(--line);border-radius:20px;padding:36px;text-align:center;box-shadow:var(--shadow)}
+.cta p{color:var(--muted);margin:10px auto 22px;max-width:52ch}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#06351a;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+@media(max-width:720px){.navlinks{display:none}.hero{padding:44px 0 36px}.cta{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="mark">🖥️</span><span>TechFix<small>Computer Shop · Demo</small></span></a>
+  <nav class="navlinks"><a href="#parts">Parts &amp; Prices</a><a href="#repair">Repair</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn-wa" href="#contact">WhatsApp karein</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="badge">Laptops · Parts · Repair</span>
+  <h1>Computer parts aur repair, <span class="grad">ab online prices ke sath.</span></h1>
+  <p>Customer ko shop aane se pehle hi parts ki list, prices aur repair services mil jayein — aur ek tap par WhatsApp enquiry. Ye demo aap ki shop ke naam, parts aur number ke sath ban sakta hai.</p>
+  <div class="hero-cta">
+    <a class="btn btn-wa" href="#contact">💬 WhatsApp par price poochein</a>
+    <a class="btn btn-ghost" href="#parts">Parts list dekhein ↓</a>
+  </div>
+  <div class="stats">
+    <div><b>Same-day</b>repair estimate</div>
+    <div><b>100%</b>original parts</div>
+    <div><b>WhatsApp</b>order &amp; enquiry</div>
+  </div>
+</div></div>
+
+<section id="parts"><div class="wrap">
+  <div class="sec-head"><h2>Parts &amp; Prices</h2><p>Sample list hai — aap ki shop ke asal parts aur prices yahan aayenge, taake customer DM kiye baghair price dekh sake.</p></div>
+  <div class="grid">
+    <div class="card"><span class="tag">Upgrade</span><div class="icon">💾</div><h3>SSD 256GB / 512GB</h3><p>Laptop speed upgrade, fitting ke sath. Windows installation available.</p><div class="price">Rs 6,500 se <small>(sample price)</small></div></div>
+    <div class="card"><span class="tag">Upgrade</span><div class="icon">🧠</div><h3>RAM 8GB / 16GB DDR4</h3><p>Laptop aur desktop dono ke liye, compatibility check free.</p><div class="price">Rs 4,800 se <small>(sample price)</small></div></div>
+    <div class="card"><span class="tag">Parts</span><div class="icon">🔋</div><h3>Laptop Batteries</h3><p>Dell, HP, Lenovo, Acer — model number WhatsApp karein, price mil jayegi.</p><div class="price">Rs 3,900 se <small>(sample price)</small></div></div>
+    <div class="card"><span class="tag">Parts</span><div class="icon">🖥️</div><h3>Laptop Screens</h3><p>14″ / 15.6″ LED panels, fitting same day.</p><div class="price">Rs 8,500 se <small>(sample price)</small></div></div>
+    <div class="card"><span class="tag">Parts</span><div class="icon">⌨️</div><h3>Keyboards &amp; Chargers</h3><p>Original chargers aur replacement keyboards tamam brands ke.</p><div class="price">Rs 1,800 se <small>(sample price)</small></div></div>
+    <div class="card"><span class="tag">Laptops</span><div class="icon">💻</div><h3>Used Laptops</h3><p>Checked aur warranty ke sath — stock list har hafte update.</p><div class="price">Rs 38,000 se <small>(sample price)</small></div></div>
+  </div>
+</div></section>
+
+<section id="repair" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head"><h2>Repair Services</h2><p>Customer online hi apna masla bata kar estimate le sakta hai — shop par rush kam, kaam zyada.</p></div>
+  <div class="grid">
+    <div class="card"><div class="icon">🔧</div><h3>Motherboard Repair</h3><p>No power, no display, charging issues — chip-level checking.</p></div>
+    <div class="card"><div class="icon">🪟</div><h3>Windows &amp; Software</h3><p>Windows installation, drivers, data backup aur recovery.</p></div>
+    <div class="card"><div class="icon">🌡️</div><h3>Overheating Fix</h3><p>Fan cleaning, thermal paste, slow laptop ki complete service.</p></div>
+    <div class="card"><div class="icon">🖨️</div><h3>Printer Repair</h3><p>Printer service, cartridge aur printing issues.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head"><h2>Customer ke liye asaan</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Part ya masla chunein</h3><p>Website par list aur prices dekhein, ya repair service select karein.</p></div>
+    <div class="step"><h3>WhatsApp par bhejein</h3><p>Ek tap se shop ke WhatsApp par enquiry chali jati hai — model number ke sath.</p></div>
+    <div class="step"><h3>Price confirm, phir visit</h3><p>Shop price confirm kare, customer sirf kaam ke liye aaye. Time dono ka bachta hai.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="cta">
+    <h2>Apni shop ki aisi website chahiye?</h2>
+    <p>Ye sirf ek demo hai. Aap ki shop ka naam, asal parts, prices, location aur WhatsApp number lag kar ye aap ki apni website ban jayegi.</p>
+    <a class="btn btn-wa" href="#contact">💬 Demo ke liye reply karein</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>TechFix Computer Shop — demo website</span>
+  <span>Demo by Ejaz Ahmad, Islamabad · Sample prices, asal prices shop ke honge</span>
+</div></footer>
+<a class="float-wa" href="#contact">💬 Enquiry</a>
+</body>
+</html>
