@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sasha Aesthetic Clinic — Demo by Ejaz</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
+body{background:#0e0b0a;color:#f5ece4}
+.hero{min-height:100vh;padding:28px 6vw;background:radial-gradient(900px 500px at 85% 10%,#6b4a2f55,transparent),linear-gradient(160deg,#17100d,#0e0b0a 60%)}
+nav{display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.logo{font-size:22px;letter-spacing:.35em;color:#e8c39a}
+.badge{border:1px solid #e8c39a66;padding:8px 14px;border-radius:999px;color:#e8c39a}
+h1{font-size:clamp(44px,8vw,96px);line-height:1.02;font-weight:400;margin:9vh 0 18px;max-width:900px}
+h1 em{color:#e8c39a}
+.sub{font-family:Arial,sans-serif;font-size:18px;line-height:1.6;color:#d8c9ba;max-width:620px}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;font-family:Arial,sans-serif}
+.btn{background:#e8c39a;color:#17100d;padding:16px 28px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn2{border:1px solid #f5ece455;color:#f5ece4;padding:16px 28px;border-radius:999px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:70px}
+.card{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:22px;padding:26px;backdrop-filter:blur(8px)}
+.card h3{color:#e8c39a;font-size:24px;margin-bottom:10px;font-weight:400}
+.card p{font-family:Arial,sans-serif;color:#d8c9ba;line-height:1.6;font-size:15px}
+.hours{margin-top:26px;font-family:Arial,sans-serif;color:#e8c39a;font-size:15px}
+.note{margin-top:14px;font-family:Arial,sans-serif;color:#9c8b7a;font-size:13px}
+#chatBtn{position:fixed;right:22px;bottom:22px;background:#25d366;color:#06281a;border:0;padding:16px 24px;border-radius:999px;font-family:Arial,sans-serif;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 12px 40px #000a;z-index:9}
+#chat{position:fixed;right:22px;bottom:92px;width:min(380px,92vw);background:#111b16;border:1px solid #ffffff22;border-radius:24px;overflow:hidden;display:none;z-index:9;box-shadow:0 24px 70px #000c;font-family:Arial,sans-serif}
+#chat header{background:#075e54;padding:16px 18px;color:#fff}
+#chat header b{display:block;font-size:17px}#chat header span{font-size:12px;opacity:.85}
+#msgs{padding:16px;height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;background:#0b1410}
+.m{max-width:85%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.bot{background:#1f2c24;color:#e9f2ec;align-self:flex-start}.me{background:#005c4b;color:#fff;align-self:flex-end}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#111b16}
+.quick button{background:#1f2c24;color:#a7f3c9;border:1px solid #2e4a38;padding:9px 13px;border-radius:999px;cursor:pointer;font-size:13px}
+</style></head><body>
+<section class="hero">
+<nav><div class="logo">SASHA</div><div class="badge">Aesthetic Clinic · JVC Dubai</div></nav>
+<h1>Your smile,<br><em>answered instantly.</em></h1>
+<p class="sub">Veneers, whitening and Invisalign — with a free smile consultation. Ask anything, any time. Even at midnight, Sasha replies in seconds.</p>
+<div class="cta"><a class="btn" href="#" onclick="openChat();return false">Book free consultation</a><a class="btn2" href="#" onclick="openChat();return false">Ask on WhatsApp</a></div>
+<p class="hours">Open 7 days a week · Correct hours confirmed instantly in chat — no more 11 AM or 12 PM confusion.</p>
+<div class="grid">
+<div class="card"><h3>Veneers</h3><p>Natural, premium smile design. Send a photo, get guidance and your consultation slot — instantly.</p></div>
+<div class="card"><h3>Teeth Whitening</h3><p>Safe, bright results with clear aftercare answers before you even visit the clinic.</p></div>
+<div class="card"><h3>Invisalign</h3><p>Straighten discreetly. The assistant explains steps, timelines and books your assessment.</p></div>
+<div class="card"><h3>Free Smile Consultation</h3><p>Pick a day and time in chat. Confirmation in seconds, reminder before your visit.</p></div>
+</div>
+<p class="note">Concept demo prepared for Sasha Aesthetic Clinic by Ejaz — final version uses your exact hours, services, doctors and prices.</p>
+</section>
+<button id="chatBtn" onclick="openChat()">💬 Chat with Sasha</button>
+<div id="chat"><header><b>Sasha Aesthetic Clinic</b><span>online · replies instantly</span></header>
+<div id="msgs"></div>
+<div class="quick">
+<button onclick="ask('hours')">What are your hours?</button>
+<button onclick="ask('veneers')">Veneers price?</button>
+<button onclick="ask('book')">Book free consultation</button>
+<button onclick="ask('invisalign')">Invisalign?</button>
+</div></div>
+<script>
+const msgs=document.getElementById('msgs');let started=false;
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function openChat(){document.getElementById('chat').style.display='block';if(!started){started=true;setTimeout(()=>add('السلام عليكم 🌸 Welcome to <b>Sasha Aesthetic Clinic</b>. I reply instantly, 24/7. How can I help — veneers, whitening, Invisalign, or booking your free smile consultation?','bot'),300)}}
+const A={
+hours:['What are your hours?','We are open <b>7 days a week</b>. One clear answer, every time — no confusion between 11 AM and 12 PM. Want me to book your free consultation today?'],
+veneers:['Veneers price?','Veneer cost depends on how many teeth and the material. Send us a smile photo here and the doctor will guide you, then confirm exact pricing at your <b>free consultation</b>. Shall I book it?'],
+book:['Book free consultation','Perfect ✨ Which day suits you — <b>today, tomorrow, or this weekend</b>? I will confirm your slot in seconds and send a reminder before your visit.'],
+invisalign:['Invisalign?','Invisalign straightens teeth discreetly with clear aligners. First step is a free assessment to check suitability and timeline. Want me to reserve your assessment slot?']};
+function ask(k){openChat();add(A[k][0],'me');setTimeout(()=>add(A[k][1],'bot'),650)}
+</script></body></html>
